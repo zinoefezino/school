@@ -6,6 +6,7 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { connectDB } from "../../lib/mongodb";
 import NewsPost from "../../models/NewsPost";
+import { sampleNews } from "../../lib/sampleNews";
 
 type NewsCard = {
   _id: string;
@@ -23,10 +24,17 @@ function formatDate(value?: string | Date) {
 
 export default async function NewsPage() {
   await connection();
-  await connectDB();
-  const posts = (await NewsPost.find({ status: "PUBLISHED" })
-    .sort({ publishedAt: -1, createdAt: -1 })
-    .lean()) as unknown as NewsCard[];
+  let posts: NewsCard[] = [];
+  try {
+    await connectDB();
+    posts = (await NewsPost.find({ status: "PUBLISHED" })
+      .sort({ publishedAt: -1, createdAt: -1 })
+      .lean()) as unknown as NewsCard[];
+  } catch {
+    posts = [];
+  }
+  const usingSample = posts.length === 0;
+  if (usingSample) posts = sampleNews;
 
   return (
     <div className="min-h-screen bg-white">
@@ -38,21 +46,16 @@ export default async function NewsPage() {
               School news
             </p> */}
             <h1 className="mt-3 text-4xl font-bold text-foreground">
-              News and events
+              Fairview Academy news and events
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-foreground/70">
-              Public stories, achievements, event updates, and school community
-              notices.
+              Admissions updates, achievements and event stories from
+              Fairview Academy in Warri.
             </p>
           </div>
         </section>
 
         <section className="mx-auto max-w-6xl px-6 py-16">
-          {posts.length === 0 ? (
-            <p className="rounded-3xl border border-dashed border-navy/20 p-8 text-sm text-foreground/60">
-              No news has been published yet.
-            </p>
-          ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {posts.map((post) => (
                 <Link
@@ -89,6 +92,11 @@ export default async function NewsPage() {
                 </Link>
               ))}
             </div>
+          {usingSample && (
+            <p className="mt-4 text-xs text-foreground/45">
+              Sample news for this preview website. Your school&apos;s real
+              stories will appear here once published.
+            </p>
           )}
         </section>
       </main>

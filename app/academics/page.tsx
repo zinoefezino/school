@@ -70,7 +70,7 @@ export default function AcademicsPage() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 lg:grid-cols-[1fr_480px] lg:py-24">
             <div>
               <h1 className="mt-3 text-4xl font-bold leading-tight text-foreground lg:text-5xl">
-                A clear learning path from early years to graduation
+                Classes from nursery to SS3 at Fairview Academy, Warri
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-foreground/70">
                 Our academic structure supports every stage of growth with
@@ -197,6 +197,52 @@ export default function AcademicsPage() {
                 {subject}
               </div>
             ))}
+          </div>
+        </section>
+
+        <section id="calendar" className="bg-blue-light/35">
+          <div className="mx-auto max-w-6xl px-6 py-16 lg:py-24">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl font-bold text-foreground">
+                Term dates and resumption
+              </h2>
+              <p className="mt-4 text-base leading-7 text-foreground/70">
+                Sample 2026/2027 session dates for Fairview Academy, Warri.
+                Replace with your school&apos;s approved calendar.
+              </p>
+            </div>
+            <div className="mt-10 overflow-x-auto rounded-3xl border border-navy/10 bg-white">
+              <table className="w-full min-w-[560px] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-navy/10 text-foreground/55">
+                    <th className="px-5 py-4 font-medium">Term</th>
+                    <th className="px-5 py-4 font-medium">Resumption</th>
+                    <th className="px-5 py-4 font-medium">Term ends</th>
+                  </tr>
+                </thead>
+                <tbody className="text-foreground/75">
+                  <tr className="border-b border-navy/5">
+                    <td className="px-5 py-4 font-medium text-foreground">First term</td>
+                    <td className="px-5 py-4">Monday 14 September 2026</td>
+                    <td className="px-5 py-4">Friday 11 December 2026</td>
+                  </tr>
+                  <tr className="border-b border-navy/5">
+                    <td className="px-5 py-4 font-medium text-foreground">Second term</td>
+                    <td className="px-5 py-4">Monday 11 January 2027</td>
+                    <td className="px-5 py-4">Friday 2 April 2027</td>
+                  </tr>
+                  <tr>
+                    <td className="px-5 py-4 font-medium text-foreground">Third term</td>
+                    <td className="px-5 py-4">Monday 26 April 2027</td>
+                    <td className="px-5 py-4">Friday 16 July 2027</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-xs text-foreground/45">
+              Sample term dates. Mid-term breaks, public holidays and exam
+              weeks are shared with parents through the school portal.
+            </p>
           </div>
         </section>
       </main>

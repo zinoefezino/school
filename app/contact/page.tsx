@@ -1,10 +1,18 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Call02Icon,
-  Mail01Icon,
+  Location01Icon,
   WhatsappIcon,
   Clock01Icon,
 } from "@hugeicons/core-free-icons";
+import EnquiryForm from "@/components/EnquiryForm";
+import {
+  SCHOOL_ADDRESS,
+  SCHOOL_PHONE_DISPLAY,
+  SCHOOL_PHONE_TEL,
+  WHATSAPP_URL,
+  whatsappUrl,
+} from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Image from "next/image";
@@ -13,20 +21,20 @@ const contactMethods = [
   {
     icon: Call02Icon,
     label: "Call the office",
-    value: "+234 802 000 0000",
-    href: "tel:+2348020000000",
+    value: SCHOOL_PHONE_DISPLAY,
+    href: SCHOOL_PHONE_TEL,
   },
   {
     icon: WhatsappIcon,
     label: "Chat on WhatsApp",
-    value: "+234 802 000 0001",
-    href: "https://wa.me/2348020000001",
+    value: SCHOOL_PHONE_DISPLAY,
+    href: WHATSAPP_URL,
   },
   {
-    icon: Mail01Icon,
-    label: "Email us",
-    value: "info@fairviewacademy.example",
-    href: "mailto:info@fairviewacademy.example",
+    icon: Location01Icon,
+    label: "Visit us in Warri",
+    value: SCHOOL_ADDRESS,
+    href: "https://www.google.com/maps?q=Warri%2C%20Delta%20State%2C%20Nigeria",
   },
 ];
 
@@ -39,15 +47,24 @@ const officeHours = [
 const departments = [
   {
     name: "Admissions office",
-    contact: "admissions@fairviewacademy.example · +234 802 000 0002",
+    contact: "Ask about places, fees and school visits",
+    href: whatsappUrl(
+      "Hi, I saw the school sample website and I want one for my school. (Admissions)",
+    ),
   },
   {
     name: "Bursary / fees",
-    contact: "bursary@fairviewacademy.example · +234 802 000 0003",
+    contact: "Ask about term fees and instalments",
+    href: whatsappUrl(
+      "Hi, I saw the school sample website and I want one for my school. (Fees)",
+    ),
   },
   {
     name: "Principal's office",
-    contact: "principal@fairviewacademy.example · +234 802 000 0004",
+    contact: "Book a meeting with the school leadership",
+    href: whatsappUrl(
+      "Hi, I saw the school sample website and I want one for my school. (Principal's office)",
+    ),
   },
 ];
 
@@ -69,11 +86,11 @@ export default function ContactPage() {
 
         <div className="relative z-10 mx-auto max-w-6xl px-6 py-16 lg:py-20">
           <h1 className="max-w-2xl text-3xl font-medium leading-tight text-white sm:text-4xl">
-            Get in touch
+            Contact Fairview Academy in Warri
           </h1>
           <p className="mt-4 max-w-xl text-base leading-7 text-white/70">
-            Questions about admissions, fees, or a visit, reach us directly, no
-            forms to fill out.
+            Questions about admissions, fees or a school visit? Call us, chat
+            on WhatsApp, or send the enquiry form below.
           </p>
         </div>
       </section>
@@ -120,7 +137,7 @@ export default function ContactPage() {
                 Visit the campus
               </p>
               <p className="mt-1 text-sm text-foreground/70">
-                12 Fairview Road, Warri, Delta State, Nigeria
+                {SCHOOL_ADDRESS}
               </p>
             </div>
           </div>
@@ -158,17 +175,37 @@ export default function ContactPage() {
               </h3>
               <div className="mt-4 divide-y divide-black/5">
                 {departments.map((dept) => (
-                  <div key={dept.name} className="py-2.5 first:pt-0">
+                  <a
+                    key={dept.name}
+                    href={dept.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block py-2.5 first:pt-0 hover:text-blue"
+                  >
                     <p className="text-sm font-medium text-foreground">
                       {dept.name}
                     </p>
                     <p className="mt-0.5 text-xs text-foreground/60">
-                      {dept.contact}
+                      {dept.contact} · WhatsApp {SCHOOL_PHONE_DISPLAY}
                     </p>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <h2 className="text-3xl font-bold text-foreground">
+            Send an admissions enquiry
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-foreground/70">
+            Fill this in and it opens WhatsApp with your details ready to send.
+          </p>
+          <div className="mt-10 max-w-3xl rounded-3xl border border-navy/10 p-6 sm:p-8">
+            <EnquiryForm />
           </div>
         </div>
       </section>

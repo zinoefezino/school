@@ -6,6 +6,7 @@ import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import { connectDB } from "../../../lib/mongodb";
 import NewsPost from "../../../models/NewsPost";
+import { sampleNews } from "../../../lib/sampleNews";
 
 type NewsPostView = {
   title: string;
@@ -27,11 +28,19 @@ export default async function NewsDetailPage({
 }) {
   const { slug } = await params;
   await connection();
-  await connectDB();
-  const post = (await NewsPost.findOne({
-    slug,
-    status: "PUBLISHED",
-  }).lean()) as unknown as NewsPostView | null;
+  let post: NewsPostView | null = null;
+  try {
+    await connectDB();
+    post = (await NewsPost.findOne({
+      slug,
+      status: "PUBLISHED",
+    }).lean()) as unknown as NewsPostView | null;
+  } catch {
+    post = null;
+  }
+  if (!post) {
+    post = sampleNews.find((item) => item.slug === slug) ?? null;
+  }
 
   if (!post) notFound();
 

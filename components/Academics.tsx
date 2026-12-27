@@ -40,7 +40,7 @@ export default function Academics() {
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
         <div className="max-w-xl">
           <h2 className="text-3xl font-bold leading-tight text-foreground">
-            Academic programs for every age
+            Nursery, primary and secondary classes in Warri
           </h2>
           <p className="mt-4 text-base leading-7 text-foreground/70">
             From first steps to final exams, each stage is built on what came

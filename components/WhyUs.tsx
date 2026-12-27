@@ -40,7 +40,7 @@ export default function WhyUs() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-20">
           <div>
             <h2 className="text-3xl font-bold leading-tight text-foreground">
-              Why families choose School
+              Why Warri families choose Fairview Academy
             </h2>
             <p className="mt-4 max-w-sm text-base leading-7 text-foreground/70">
               Four things every parent tells us mattered most when they picked

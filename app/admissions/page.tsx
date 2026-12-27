@@ -7,6 +7,8 @@ import {
 } from "@hugeicons/core-free-icons";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import EnquiryForm from "../../components/EnquiryForm";
+import { WHATSAPP_URL } from "@/lib/site";
 
 const steps = [
   {
@@ -60,20 +62,30 @@ export default function AdmissionsPage() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 lg:grid-cols-[1fr_480px] lg:py-24">
             <div>
               <h1 className="mt-3 text-4xl font-bold leading-tight text-foreground lg:text-5xl">
-                Start your child&apos;s journey with School
+                Admissions at Fairview Academy, Warri
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-foreground/70">
-                Our admissions process is designed to help families understand
-                the school, choose the right class placement, and complete
-                enrollment smoothly.
+                Nursery, primary, JSS and SSS places in Warri. See the sample
+                term fees below, then message admissions on WhatsApp or send
+                the enquiry form.
               </p>
-              <a
-                href="/contact"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white hover:bg-blue-700"
-              >
-                Contact admissions
-                <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
-              </a>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white hover:bg-blue-700"
+                >
+                  Chat with admissions on WhatsApp
+                  <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
+                </a>
+                <a
+                  href="#fees"
+                  className="inline-flex items-center gap-2 rounded-full border border-navy/20 bg-white px-6 py-3 text-sm font-medium text-navy hover:bg-blue-light"
+                >
+                  See sample school fees
+                </a>
+              </div>
             </div>
             <div className="relative h-80 overflow-hidden rounded-3xl bg-blue-light shadow-sm lg:h-96">
               <Image
@@ -175,6 +187,74 @@ export default function AdmissionsPage() {
                   {note}
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="fees" className="mx-auto max-w-6xl px-6 py-16 lg:py-24">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-bold text-foreground">
+              School fees per term (sample)
+            </h2>
+            <p className="mt-4 text-base leading-7 text-foreground/70">
+              Sample term fees for Fairview Academy, Warri, so parents can plan
+              before they visit. Replace with your school&apos;s real fees.
+            </p>
+          </div>
+          <div className="mt-10 overflow-x-auto rounded-3xl border border-navy/10 bg-white">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-navy/10 text-foreground/55">
+                  <th className="px-5 py-4 font-medium">Class</th>
+                  <th className="px-5 py-4 font-medium">Tuition per term</th>
+                  <th className="px-5 py-4 font-medium">Instalment option</th>
+                </tr>
+              </thead>
+              <tbody className="text-foreground/75">
+                <tr className="border-b border-navy/5">
+                  <td className="px-5 py-4 font-medium text-foreground">Nursery</td>
+                  <td className="px-5 py-4">₦85,000</td>
+                  <td className="px-5 py-4">60% on resumption, 40% mid-term</td>
+                </tr>
+                <tr className="border-b border-navy/5">
+                  <td className="px-5 py-4 font-medium text-foreground">Primary</td>
+                  <td className="px-5 py-4">₦120,000</td>
+                  <td className="px-5 py-4">60% on resumption, 40% mid-term</td>
+                </tr>
+                <tr className="border-b border-navy/5">
+                  <td className="px-5 py-4 font-medium text-foreground">JSS</td>
+                  <td className="px-5 py-4">₦180,000</td>
+                  <td className="px-5 py-4">60% on resumption, 40% mid-term</td>
+                </tr>
+                <tr>
+                  <td className="px-5 py-4 font-medium text-foreground">SSS</td>
+                  <td className="px-5 py-4">₦220,000</td>
+                  <td className="px-5 py-4">60% on resumption, 40% mid-term</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 max-w-3xl text-sm leading-6 text-foreground/60">
+            Sample fees exclude uniforms, books, transport and external exam
+            fees. Parents can pay by bank transfer or through the parent
+            portal and see their balance at any time. Ask admissions on
+            WhatsApp for the current fee sheet.
+          </p>
+        </section>
+
+        <section className="bg-blue-light/35">
+          <div className="mx-auto max-w-6xl px-6 py-16 lg:py-24">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl font-bold text-foreground">
+                Ask about admission on WhatsApp
+              </h2>
+              <p className="mt-4 text-base leading-7 text-foreground/70">
+                Tell us your child&apos;s class and we will reply with fees,
+                available places and a visit time.
+              </p>
+            </div>
+            <div className="mt-10 max-w-3xl rounded-3xl bg-white p-6 sm:p-8">
+              <EnquiryForm />
             </div>
           </div>
         </section>

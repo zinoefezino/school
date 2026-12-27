@@ -54,7 +54,7 @@ export default function Gallery() {
         <div className="px-4 sm:px-6">
           <div className="max-w-xl">
             <h2 className="text-3xl font-bold leading-tight text-foreground">
-              Photos of our school activities and events
+              School activities and events at Fairview Academy
             </h2>
             <p className="mt-4 text-base leading-7 text-foreground/70">
               Sports days, exhibitions, and the everyday moments in between.
