@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { Fraunces, Public_Sans } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import PreviewBranding from "@/components/PreviewBranding";
 
-// Headings: Fraunces (variable, optical sizing) — warm academic serif.
-const fraunces = Fraunces({
+// Headings: Plus Jakarta Sans (variable) — friendly, confident display sans.
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-fraunces",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-// Body/UI: Public Sans (variable) — clean, highly legible sans.
-const publicSans = Public_Sans({
+// Body/UI: Inter (variable) — clean, highly legible sans.
+const inter = Inter({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--font-public-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -30,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${publicSans.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <noscript>
