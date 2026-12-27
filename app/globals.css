@@ -14,30 +14,51 @@
   --color-navy: var(--color-navy);
   --color-blue: var(--color-blue);
   --color-blue-light: var(--color-blue-light);
-  /* Body/UI sans and heading serif, loaded in app/layout.tsx */
-  --font-sans: var(--font-public-sans);
-  --font-serif: var(--font-fraunces);
-  --font-display: var(--font-fraunces);
+  /* Body/UI sans and heading display font, loaded in app/layout.tsx */
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-jakarta);
+  --font-display: var(--font-jakarta);
+}
+
+/* Mobile overflow guard: nothing may widen the page sideways
+   (decorative transforms, drawers, wide tables stay contained).
+   `clip` avoids creating a scroll container, so sticky/fixed
+   elements keep working. */
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-public-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
-/* All headings use Fraunces site-wide; weight/size still come from
-   the Tailwind classes on each heading. Slight negative tracking
-   and optical sizing keep large serif headlines tight and crisp. */
+/* Grid/flex children may shrink below their content size instead of
+   forcing the row (and page) wider than a small phone screen.
+   Explicit min-w-* utilities still win over this rule. */
+.grid > *,
+.flex > * {
+  min-width: 0;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+/* All headings use Plus Jakarta Sans site-wide; weight/size still
+   come from the Tailwind classes on each heading. Slight negative
+   tracking keeps large headlines tight and crisp. */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  font-optical-sizing: auto;
-  letter-spacing: -0.01em;
+  font-family: var(--font-jakarta), var(--font-inter), Arial, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 /* Scroll-reveal for cards, images and containers only (components/Reveal.tsx).
