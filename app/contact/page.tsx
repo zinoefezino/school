@@ -2,7 +2,6 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Call02Icon,
   Location01Icon,
-  WhatsappIcon,
   Clock01Icon,
 } from "@hugeicons/core-free-icons";
 import EnquiryForm from "@/components/EnquiryForm";
@@ -10,8 +9,6 @@ import {
   SCHOOL_ADDRESS,
   SCHOOL_PHONE_DISPLAY,
   SCHOOL_PHONE_TEL,
-  WHATSAPP_URL,
-  whatsappUrl,
 } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -23,12 +20,6 @@ const contactMethods = [
     label: "Call the office",
     value: SCHOOL_PHONE_DISPLAY,
     href: SCHOOL_PHONE_TEL,
-  },
-  {
-    icon: WhatsappIcon,
-    label: "Chat on WhatsApp",
-    value: SCHOOL_PHONE_DISPLAY,
-    href: WHATSAPP_URL,
   },
   {
     icon: Location01Icon,
@@ -48,23 +39,14 @@ const departments = [
   {
     name: "Admissions office",
     contact: "Ask about places, fees and school visits",
-    href: whatsappUrl(
-      "Hi, I saw the school sample website and I want one for my school. (Admissions)",
-    ),
   },
   {
     name: "Bursary / fees",
     contact: "Ask about term fees and instalments",
-    href: whatsappUrl(
-      "Hi, I saw the school sample website and I want one for my school. (Fees)",
-    ),
   },
   {
     name: "Principal's office",
     contact: "Book a meeting with the school leadership",
-    href: whatsappUrl(
-      "Hi, I saw the school sample website and I want one for my school. (Principal's office)",
-    ),
   },
 ];
 
@@ -89,15 +71,15 @@ export default function ContactPage() {
             Contact Fairview Academy in Warri
           </h1>
           <p className="mt-4 max-w-xl text-base leading-7 text-white/70">
-            Questions about admissions, fees or a school visit? Call us, chat
-            on WhatsApp, or send the enquiry form below.
+            Questions about admissions, fees or a school visit? Call us or
+            send the enquiry form below.
           </p>
         </div>
       </section>
 
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             {contactMethods.map((method) => (
               <a
                 key={method.label}
@@ -175,20 +157,14 @@ export default function ContactPage() {
               </h3>
               <div className="mt-4 divide-y divide-black/5">
                 {departments.map((dept) => (
-                  <a
-                    key={dept.name}
-                    href={dept.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block py-2.5 first:pt-0 hover:text-blue"
-                  >
+                  <div key={dept.name} className="py-2.5 first:pt-0">
                     <p className="text-sm font-medium text-foreground">
                       {dept.name}
                     </p>
                     <p className="mt-0.5 text-xs text-foreground/60">
-                      {dept.contact} · WhatsApp {SCHOOL_PHONE_DISPLAY}
+                      {dept.contact}
                     </p>
-                  </a>
+                  </div>
                 ))}
               </div>
             </div>
