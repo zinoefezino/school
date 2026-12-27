@@ -43,10 +43,7 @@ export default async function NewsPage() {
       <main>
         <section className="bg-blue-light/35">
           <div className="mx-auto max-w-6xl px-6 py-16 lg:py-24">
-            {/* <p className="text-sm font-medium uppercase tracking-wide text-blue">
-              School news
-            </p> */}
-            <h1 className="mt-3 text-4xl font-bold text-foreground">
+            <h1 className="text-4xl font-bold text-foreground">
               Fairview Academy news and events
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-foreground/70">

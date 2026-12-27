@@ -70,7 +70,7 @@ export default function AdmissionsPage() {
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
                   href="#fees"
-                  className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="inline-flex items-center gap-2 rounded-full border border-blue bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-700 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   See sample school fees
                 </a>

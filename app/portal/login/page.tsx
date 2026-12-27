@@ -52,10 +52,7 @@ export default function PortalLoginPage() {
               <HugeiconsIcon icon={StudentsIcon} size={24} />
             </span>
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-blue">
-                School
-              </p>
-              <h1 className="mt-1 text-2xl font-medium text-slate-900">
+              <h1 className="text-2xl font-medium text-slate-900">
                 Choose your portal
               </h1>
             </div>

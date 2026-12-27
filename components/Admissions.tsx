@@ -67,14 +67,14 @@ export default function Admissions() {
         <div className="mt-14 flex flex-wrap gap-4">
           <a
             href="/admissions"
-            className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="inline-flex items-center gap-2 rounded-full border border-blue bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-700 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             Start your application
             <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
           </a>
           <a
             href="/admissions#fees"
-            className="inline-flex items-center gap-2 rounded-full border border-navy/20 px-6 py-3 text-sm font-medium text-navy transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-light motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="inline-flex items-center gap-2 rounded-full border border-navy/30 bg-transparent px-6 py-3 text-sm font-medium text-navy transition-all duration-300 hover:-translate-y-0.5 hover:border-blue hover:bg-transparent hover:text-blue motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             See sample school fees
           </a>

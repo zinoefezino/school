@@ -81,7 +81,7 @@ export default function ParentPortal() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-10 inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 hover:shadow-lg hover:shadow-blue/30 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="mt-10 inline-flex items-center gap-2 rounded-full border border-blue bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-700 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/30 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             <HugeiconsIcon icon={WhatsappIcon} size={18} />
             Get this for your school
@@ -95,10 +95,7 @@ export default function ParentPortal() {
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-blue">
-                Parent portal
-              </p>
-              <p className="mt-2 text-lg font-semibold text-foreground">
+              <p className="text-lg font-semibold text-foreground">
                 Good morning, Mrs Okonkwo
               </p>
               <p className="mt-1 text-sm text-foreground/60">

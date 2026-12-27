@@ -249,13 +249,13 @@ export default function AboutPage() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a
               href="/admissions"
-              className="rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+              className="rounded-full border border-blue bg-blue px-6 py-3 text-sm font-medium text-white transition-colors hover:border-blue-700 hover:bg-blue-700"
             >
               Apply now
             </a>
             <a
               href="/contact"
-              className="flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
+              className="flex items-center gap-2 rounded-full border border-white/50 bg-transparent px-6 py-3 text-sm font-medium text-white transition-colors hover:border-white hover:bg-transparent"
             >
               Schedule a tour
               <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
