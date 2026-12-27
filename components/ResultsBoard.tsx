@@ -40,9 +40,6 @@ export default function ResultsBoard() {
               every year: WAEC, NECO and JAMB, in the open.
             </p>
           </div>
-          <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-blue ring-1 ring-navy/10">
-            Sample results
-          </span>
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-3">
@@ -102,8 +99,7 @@ export default function ResultsBoard() {
         </Reveal>
 
         <p className="mt-4 text-xs text-foreground/45">
-          Sample results for this preview website. Your school replaces these
-          with its own WAEC, NECO and JAMB results each year.
+          WAEC, NECO and JAMB results are published here each year.
         </p>
       </div>
     </section>

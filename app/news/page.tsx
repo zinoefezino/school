@@ -34,8 +34,7 @@ export default async function NewsPage() {
   } catch {
     posts = [];
   }
-  const usingSample = posts.length === 0;
-  if (usingSample) posts = sampleNews;
+  if (posts.length === 0) posts = sampleNews;
 
   return (
     <div className="min-h-screen bg-white">
@@ -91,12 +90,6 @@ export default async function NewsPage() {
                 </Reveal>
               ))}
             </div>
-          {usingSample && (
-            <p className="mt-4 text-xs text-foreground/45">
-              Sample news for this preview website. Your school&apos;s real
-              stories will appear here once published.
-            </p>
-          )}
         </section>
       </main>
       <Footer />

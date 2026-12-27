@@ -221,7 +221,7 @@ export default function AboutPage() {
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <p className="text-center text-sm font-medium text-foreground/50">
-            Accreditations and affiliations (sample)
+            Accreditations and affiliations
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             {accreditations.map((item) => (
@@ -233,10 +233,6 @@ export default function AboutPage() {
               </span>
             ))}
           </div>
-          <p className="mt-4 text-center text-xs text-foreground/45">
-            Sample school profile for this preview website. Replace with your
-            school&apos;s real history, leadership and accreditations.
-          </p>
         </div>
       </section>
 

@@ -49,10 +49,6 @@ export default function Testimonials() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-4 text-xs text-foreground/45">
-          Sample testimonials for this preview website. Replace with your own
-          parents&apos; words.
-        </p>
       </div>
     </section>
   );

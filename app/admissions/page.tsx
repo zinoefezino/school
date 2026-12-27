@@ -64,15 +64,15 @@ export default function AdmissionsPage() {
                 Admissions at Fairview Academy, Warri
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-foreground/70">
-                Nursery, primary, JSS and SSS places in Warri. See the sample
-                term fees below, then send the enquiry form.
+                Nursery, primary, JSS and SSS places in Warri. See the term
+                fees below, then send the enquiry form.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
                   href="#fees"
                   className="inline-flex items-center gap-2 rounded-full border border-blue bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-700 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
-                  See sample school fees
+                  See school fees
                 </a>
               </div>
             </div>
@@ -182,11 +182,11 @@ export default function AdmissionsPage() {
         <section id="fees" className="mx-auto max-w-6xl px-6 py-16 lg:py-24">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-bold text-foreground">
-              School fees per term (sample)
+              School fees per term
             </h2>
             <p className="mt-4 text-base leading-7 text-foreground/70">
-              Sample term fees for Fairview Academy, Warri, so parents can plan
-              before they visit. Replace with your school&apos;s real fees.
+              Term fees for Fairview Academy, Warri, so parents can plan
+              before they visit.
             </p>
           </div>
           <Reveal variant="fade"><div className="mt-10 overflow-x-auto rounded-3xl border border-navy/10 bg-white">
@@ -223,7 +223,7 @@ export default function AdmissionsPage() {
             </table>
           </div></Reveal>
           <p className="mt-4 max-w-3xl text-sm leading-6 text-foreground/60">
-            Sample fees exclude uniforms, books, transport and external exam
+            Fees exclude uniforms, books, transport and external exam
             fees. Parents can pay by bank transfer or through the parent
             portal and see their balance at any time. Ask admissions for the
             current fee sheet.

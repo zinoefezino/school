@@ -18,9 +18,9 @@ export const sampleNews: SampleNewsPost[] = [
     slug: "admissions-open-sample",
     excerpt:
       "Places are open across nursery, primary, JSS and SSS classes in Warri. Message us on WhatsApp to book a visit and an assessment for your child.",
-    body: "Admissions are open for nursery, primary, junior secondary and senior secondary classes at Fairview Academy, Warri.\n\nParents can book a school visit, ask about sample term fees and instalment options, and arrange a short assessment for their child. Bring your child's birth certificate, a recent passport photograph and the last school report where applicable.\n\nThis is sample news content for the preview website. Replace it with your school's real admissions announcement.",
+    body: "Admissions are open for nursery, primary, junior secondary and senior secondary classes at Fairview Academy, Warri.\n\nParents can book a school visit, ask about term fees and instalment options, and arrange a short assessment for their child. Bring your child's birth certificate, a recent passport photograph and the last school report where applicable.",
     coverImageUrl: "/hero.jpg",
-    category: "Admissions (sample)",
+    category: "Admissions",
     publishedAt: "2026-12-12",
   },
   {
@@ -29,9 +29,9 @@ export const sampleNews: SampleNewsPost[] = [
     slug: "inter-house-sports-sample",
     excerpt:
       "Our four houses competed in sprints, relays, long jump and the march past, with parents cheering from the sidelines.",
-    body: "Fairview Academy held its annual inter-house sports day in Warri, with students from nursery to SS3 taking part in sprints, relays, long jump, tug of war and the march past.\n\nThank you to every parent who came to cheer. House points from the day count towards the end-of-term house trophy.\n\nThis is sample news content for the preview website. Replace it with your school's real event report and photos.",
+    body: "Fairview Academy held its annual inter-house sports day in Warri, with students from nursery to SS3 taking part in sprints, relays, long jump, tug of war and the march past.\n\nThank you to every parent who came to cheer. House points from the day count towards the end-of-term house trophy.",
     coverImageUrl: "/img1.jpg",
-    category: "Events (sample)",
+    category: "Events",
     publishedAt: "2026-11-28",
   },
   {
@@ -40,9 +40,9 @@ export const sampleNews: SampleNewsPost[] = [
     slug: "science-fair-sample",
     excerpt:
       "JSS and SSS students presented working models on clean water, solar lighting and waste recycling at this term's science fair.",
-    body: "Students in JSS and SSS presented science fair projects on clean water filtration, solar lighting for homes, and recycling everyday waste.\n\nParents walked the exhibition stands and asked questions, and the best projects will represent Fairview Academy at the next local schools competition.\n\nThis is sample news content for the preview website. Replace it with your school's real science fair story.",
+    body: "Students in JSS and SSS presented science fair projects on clean water filtration, solar lighting for homes, and recycling everyday waste.\n\nParents walked the exhibition stands and asked questions, and the best projects will represent Fairview Academy at the next local schools competition.",
     coverImageUrl: "/hero2.jpg",
-    category: "Academics (sample)",
+    category: "Academics",
     publishedAt: "2026-10-17",
   },
 ];

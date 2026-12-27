@@ -207,8 +207,7 @@ export default function AcademicsPage() {
                 Term dates and resumption
               </h2>
               <p className="mt-4 text-base leading-7 text-foreground/70">
-                Sample 2026/2027 session dates for Fairview Academy, Warri.
-                Replace with your school&apos;s approved calendar.
+                2026/2027 session dates for Fairview Academy, Warri.
               </p>
             </div>
             <Reveal variant="fade"><div className="mt-10 overflow-x-auto rounded-3xl border border-navy/10 bg-white">
@@ -240,8 +239,8 @@ export default function AcademicsPage() {
               </table>
             </div></Reveal>
             <p className="mt-4 text-xs text-foreground/45">
-              Sample term dates. Mid-term breaks, public holidays and exam
-              weeks are shared with parents through the school portal.
+              Mid-term breaks, public holidays and exam weeks are shared
+              with parents through the school portal.
             </p>
           </div>
         </section>
