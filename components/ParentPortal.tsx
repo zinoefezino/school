@@ -90,7 +90,7 @@ export default function ParentPortal() {
 
         <Reveal variant="scale">
         <div
-          aria-label="Sample parent portal dashboard"
+          aria-label="Parent portal dashboard"
           className="rounded-3xl bg-white p-6 shadow-xl sm:p-8"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -102,9 +102,6 @@ export default function ParentPortal() {
                 Adaeze Okonkwo · SS2
               </p>
             </div>
-            <span className="rounded-full bg-blue-light px-3 py-1 text-xs font-medium text-blue">
-              Sample dashboard
-            </span>
           </div>
 
           <div className="mt-6 rounded-2xl bg-blue-light/60 p-5">
@@ -139,8 +136,7 @@ export default function ParentPortal() {
           </ul>
 
           <p className="text-xs text-foreground/45">
-            Sample data for this preview website. Your parents see their own
-            child&apos;s real records.
+            Each parent sees only their own child&apos;s records.
           </p>
         </div>
         </Reveal>

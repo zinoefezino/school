@@ -76,7 +76,7 @@ export default function Admissions() {
             href="/admissions#fees"
             className="inline-flex items-center gap-2 rounded-full border border-navy/30 bg-transparent px-6 py-3 text-sm font-medium text-navy transition-all duration-300 hover:-translate-y-0.5 hover:border-blue hover:bg-transparent hover:text-blue motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
-            See sample school fees
+            See school fees
           </a>
         </div>
       </div>

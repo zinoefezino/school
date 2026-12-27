@@ -23,7 +23,7 @@ export default function FinalCta() {
       className="relative isolate overflow-hidden bg-navy text-white"
     >
       <Image
-        src="/hero6.jpeg"
+        src="/hero5.jpeg"
         alt=""
         fill
         sizes="100vw"
@@ -97,7 +97,7 @@ export default function FinalCta() {
                 className="mt-0.5 shrink-0 text-[#93c5fd]"
               />
               <span>
-                School tours run on weekday mornings during term. Sample fees
+                School tours run on weekday mornings during term. Fees
                 start from ₦85,000 a term, with instalments for parents.
               </span>
             </p>

@@ -33,8 +33,7 @@ export default async function LatestNews() {
   } catch {
     posts = [];
   }
-  const usingSample = posts.length === 0;
-  if (usingSample) posts = sampleNews;
+  if (posts.length === 0) posts = sampleNews;
 
   return (
     <section id="news" className="bg-blue-light/35">
@@ -96,12 +95,6 @@ export default async function LatestNews() {
               </Reveal>
             ))}
           </div>
-        {usingSample && (
-          <p className="mt-4 text-xs text-foreground/45">
-            Sample news for this preview website. Your school&apos;s real
-            stories will appear here once published.
-          </p>
-        )}
       </div>
     </section>
   );

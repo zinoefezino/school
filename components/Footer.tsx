@@ -118,10 +118,10 @@ export default function Footer() {
               reserved.
             </p>
             <a
-              href="https://www.zeewebstudio.com/samples"
+              href="https://www.zeewebstudio.com"
               className="font-medium text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline"
             >
-              Sample website by Zee Web Studio
+              Website by Zee Web Studio
             </a>
           </div>
 
@@ -130,7 +130,7 @@ export default function Footer() {
         {/* Bottom strip only: campus photo behind the huge name. */}
         <div className="relative isolate overflow-hidden">
           <Image
-            src="/hero.jpg"
+            src="/hero4.png"
             alt=""
             fill
             sizes="100vw"

@@ -22,7 +22,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Fairview Academy, Warri | Nursery, Primary & Secondary School",
   description:
-    "Fairview Academy is a nursery, primary and secondary school in Warri, Delta State. See sample term fees, term dates and admissions steps, or chat with us on WhatsApp.",
+    "Fairview Academy is a nursery, primary and secondary school in Warri, Delta State. See term fees, term dates and admissions steps, or chat with us on WhatsApp.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
