@@ -1,14 +1,12 @@
 import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  ArrowRight02Icon,
   CheckmarkCircle02Icon,
   File01Icon,
 } from "@hugeicons/core-free-icons";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import EnquiryForm from "../../components/EnquiryForm";
-import { WHATSAPP_URL } from "@/lib/site";
 
 const steps = [
   {
@@ -66,22 +64,12 @@ export default function AdmissionsPage() {
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-foreground/70">
                 Nursery, primary, JSS and SSS places in Warri. See the sample
-                term fees below, then message admissions on WhatsApp or send
-                the enquiry form.
+                term fees below, then send the enquiry form.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white hover:bg-blue-700"
-                >
-                  Chat with admissions on WhatsApp
-                  <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
-                </a>
-                <a
                   href="#fees"
-                  className="inline-flex items-center gap-2 rounded-full border border-navy/20 bg-white px-6 py-3 text-sm font-medium text-navy hover:bg-blue-light"
+                  className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white hover:bg-blue-700"
                 >
                   See sample school fees
                 </a>
@@ -214,22 +202,22 @@ export default function AdmissionsPage() {
                 <tr className="border-b border-navy/5">
                   <td className="px-5 py-4 font-medium text-foreground">Nursery</td>
                   <td className="px-5 py-4">₦85,000</td>
-                  <td className="px-5 py-4">60% on resumption, 40% mid-term</td>
+                  <td className="px-5 py-4">60% on resumption, 40% mid term</td>
                 </tr>
                 <tr className="border-b border-navy/5">
                   <td className="px-5 py-4 font-medium text-foreground">Primary</td>
                   <td className="px-5 py-4">₦120,000</td>
-                  <td className="px-5 py-4">60% on resumption, 40% mid-term</td>
+                  <td className="px-5 py-4">60% on resumption, 40% mid term</td>
                 </tr>
                 <tr className="border-b border-navy/5">
                   <td className="px-5 py-4 font-medium text-foreground">JSS</td>
                   <td className="px-5 py-4">₦180,000</td>
-                  <td className="px-5 py-4">60% on resumption, 40% mid-term</td>
+                  <td className="px-5 py-4">60% on resumption, 40% mid term</td>
                 </tr>
                 <tr>
                   <td className="px-5 py-4 font-medium text-foreground">SSS</td>
                   <td className="px-5 py-4">₦220,000</td>
-                  <td className="px-5 py-4">60% on resumption, 40% mid-term</td>
+                  <td className="px-5 py-4">60% on resumption, 40% mid term</td>
                 </tr>
               </tbody>
             </table>
@@ -237,8 +225,8 @@ export default function AdmissionsPage() {
           <p className="mt-4 max-w-3xl text-sm leading-6 text-foreground/60">
             Sample fees exclude uniforms, books, transport and external exam
             fees. Parents can pay by bank transfer or through the parent
-            portal and see their balance at any time. Ask admissions on
-            WhatsApp for the current fee sheet.
+            portal and see their balance at any time. Ask admissions for the
+            current fee sheet.
           </p>
         </section>
 
@@ -246,7 +234,7 @@ export default function AdmissionsPage() {
           <div className="mx-auto max-w-6xl px-6 py-16 lg:py-24">
             <div className="max-w-2xl">
               <h2 className="text-3xl font-bold text-foreground">
-                Ask about admission on WhatsApp
+                Send an admissions enquiry
               </h2>
               <p className="mt-4 text-base leading-7 text-foreground/70">
                 Tell us your child&apos;s class and we will reply with fees,

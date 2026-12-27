@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight01Icon, WhatsappIcon } from "@hugeicons/core-free-icons";
-import { WHATSAPP_URL } from "@/lib/site";
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
 export default function Hero() {
   return (
@@ -32,16 +31,6 @@ export default function Hero() {
             >
               Apply for admission
               <HugeiconsIcon icon={ArrowRight01Icon} size={18} />
-            </a>
-
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-full border border-navy/20 bg-white/75 px-6 py-3 text-sm font-medium text-navy backdrop-blur transition-colors hover:bg-white"
-            >
-              <HugeiconsIcon icon={WhatsappIcon} size={18} />
-              Chat on WhatsApp
             </a>
           </div>
         </div>

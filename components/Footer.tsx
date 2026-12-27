@@ -28,7 +28,7 @@ const resources = [
 export default function Footer() {
   return (
     <>
-    <footer className="bg-navy pb-24 md:pb-0">
+    <footer className="bg-navy">
       <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -39,17 +39,6 @@ export default function Footer() {
               A nursery, primary and secondary school in Warri, Delta State,
               building confident learners from foundation years to SS3.
             </p>
-            <div className="mt-6">
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-blue px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
-              >
-                <HugeiconsIcon icon={WhatsappIcon} size={18} />
-                Chat on WhatsApp
-              </a>
-            </div>
           </div>
 
           <div>
@@ -105,21 +94,6 @@ export default function Footer() {
                   {SCHOOL_PHONE_DISPLAY}
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <HugeiconsIcon
-                  icon={WhatsappIcon}
-                  size={18}
-                  className="shrink-0"
-                />
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white"
-                >
-                  WhatsApp admissions
-                </a>
-              </li>
             </ul>
           </div>
         </div>
@@ -128,14 +102,6 @@ export default function Footer() {
           <p className="text-xs text-white/50">
             © {new Date().getFullYear()} Fairview Academy. All rights reserved.
           </p>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-white/50 hover:text-white"
-          >
-            Chat on WhatsApp
-          </a>
         </div>
       </div>
     </footer>
@@ -144,10 +110,9 @@ export default function Footer() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Fairview Academy on WhatsApp"
-      className="fixed inset-x-4 bottom-4 z-50 flex items-center justify-center gap-2 rounded-full bg-[#25d366] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-black/25 md:hidden"
+      className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-lg shadow-black/25 transition-transform hover:scale-105"
     >
-      <HugeiconsIcon icon={WhatsappIcon} size={20} />
-      Chat on WhatsApp
+      <HugeiconsIcon icon={WhatsappIcon} size={28} />
     </a>
     </>
   );
