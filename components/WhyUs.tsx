@@ -5,6 +5,7 @@ import {
   ShieldCheckIcon,
   StudentsIcon,
 } from "@hugeicons/core-free-icons";
+import Reveal from "@/components/Reveal";
 
 const reasons = [
   {
@@ -49,8 +50,9 @@ export default function WhyUs() {
           </div>
 
           <div className="divide-y divide-black/5">
-            {reasons.map((reason) => (
-              <div key={reason.title} className="flex gap-5 py-6 first:pt-0">
+            {reasons.map((reason, i) => (
+              <Reveal key={reason.title} delay={i * 90}>
+              <div className="flex gap-5 py-6 first:pt-0">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-light text-blue">
                   <HugeiconsIcon icon={reason.icon} size={22} />
                 </span>
@@ -63,6 +65,7 @@ export default function WhyUs() {
                   </p>
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>

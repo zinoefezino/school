@@ -8,6 +8,7 @@ import {
   ArrowRight02Icon,
 } from "@hugeicons/core-free-icons";
 import Header from "@/components/Header";
+import Reveal from "@/components/Reveal";
 import Footer from "@/components/Footer";
 
 const values = [
@@ -88,14 +89,16 @@ export default function AboutPage() {
       {/* Our story */}
       <section className="bg-white">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:py-28">
-          <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-blue-light">
+          <Reveal variant="scale">
+          <div className="group relative aspect-4/3 overflow-hidden rounded-2xl bg-blue-light">
             <Image
               src="/hero6.jpeg"
               alt="Fairview Academy campus"
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </div>
+          </Reveal>
           <div>
             <h2 className="text-2xl font-medium leading-tight text-foreground">
               Fairview Academy&apos;s story since 2005
@@ -120,7 +123,7 @@ export default function AboutPage() {
       {/* Mission & Vision */}
       <section className="bg-blue-light">
         <div className="mx-auto grid max-w-6xl gap-6 px-6 py-20 sm:grid-cols-2 lg:py-28">
-          <div className="rounded-2xl bg-white p-8">
+          <Reveal className="h-full"><div className="h-full rounded-2xl bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-navy/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
             <h3 className="text-lg font-medium text-foreground">Our mission</h3>
             <p className="mt-3 text-sm leading-7 text-foreground/70">
               To provide a complete education that builds strong academic
@@ -128,14 +131,15 @@ export default function AboutPage() {
               preparing students not just for exams, but for life after them.
             </p>
           </div>
-          <div className="rounded-2xl bg-navy p-8">
+          </Reveal>
+          <Reveal delay={110} className="h-full"><div className="h-full rounded-2xl bg-navy p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-navy/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
             <h3 className="text-lg font-medium text-white">Our vision</h3>
             <p className="mt-3 text-sm leading-7 text-white/70">
               To be the school families trust most in our community, known for
               the quality of our teaching, the care we take with every student,
               and the outcomes our graduates go on to achieve.
             </p>
-          </div>
+          </div></Reveal>
         </div>
       </section>
 
@@ -153,8 +157,9 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-12 grid gap-8 sm:grid-cols-2">
-            {values.map((value) => (
-              <div key={value.title} className="flex gap-4">
+            {values.map((value, i) => (
+              <Reveal key={value.title} delay={i * 90}>
+              <div className="flex gap-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-light text-blue">
                   <HugeiconsIcon icon={value.icon} size={22} />
                 </span>
@@ -167,6 +172,7 @@ export default function AboutPage() {
                   </p>
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -185,17 +191,15 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-3">
-            {leadership.map((person) => (
-              <div
-                key={person.name}
-                className="overflow-hidden rounded-2xl bg-white"
-              >
+            {leadership.map((person, i) => (
+              <Reveal key={person.name} delay={i * 110} className="h-full">
+              <div className="group h-full overflow-hidden rounded-2xl bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-navy/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                 <div className="relative aspect-4/5 bg-blue-light">
                   <Image
                     src={person.image}
                     alt={person.name}
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </div>
                 <div className="p-5 text-left">
@@ -207,6 +211,7 @@ export default function AboutPage() {
                   </p>
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>

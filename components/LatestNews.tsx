@@ -5,6 +5,7 @@ import { ArrowRight02Icon, Calendar03Icon } from "@hugeicons/core-free-icons";
 import { connectDB } from "../lib/mongodb";
 import NewsPost from "../models/NewsPost";
 import { sampleNews } from "../lib/sampleNews";
+import Reveal from "@/components/Reveal";
 
 type NewsCard = {
   _id: string;
@@ -53,7 +54,7 @@ export default async function LatestNews() {
           </div>
           <Link
             href="/news"
-            className="inline-flex items-center gap-2 rounded-full bg-blue px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-full bg-blue px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             View all news
             <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
@@ -61,11 +62,11 @@ export default async function LatestNews() {
         </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {posts.map((post) => (
+            {posts.map((post, i) => (
+              <Reveal key={post._id} delay={i * 110} className="h-full">
               <Link
-                key={post._id}
                 href={`/news/${post.slug}`}
-                className="group overflow-hidden rounded-3xl bg-white ring-1 ring-navy/10 transition-transform hover:-translate-y-1"
+                className="group block h-full overflow-hidden rounded-3xl bg-white ring-1 ring-navy/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <div className="relative h-52 bg-blue-light">
                   {post.coverImageUrl ? (
@@ -95,6 +96,7 @@ export default async function LatestNews() {
                   </p>
                 </div>
               </Link>
+              </Reveal>
             ))}
           </div>
         {usingSample && (

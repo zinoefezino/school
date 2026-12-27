@@ -13,6 +13,7 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
 
 const contactMethods = [
   {
@@ -80,11 +81,11 @@ export default function ContactPage() {
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <div className="grid gap-4 sm:grid-cols-2">
-            {contactMethods.map((method) => (
+            {contactMethods.map((method, i) => (
+              <Reveal key={method.label} delay={i * 90} className="h-full">
               <a
-                key={method.label}
                 href={method.href}
-                className="rounded-2xl border border-navy/10 p-6 transition-colors hover:bg-blue-light"
+                className="block h-full rounded-2xl border border-navy/10 p-6 hover:bg-blue-light transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-navy/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-light text-blue">
                   <HugeiconsIcon icon={method.icon} size={22} />
@@ -96,6 +97,7 @@ export default function ContactPage() {
                   {method.value}
                 </p>
               </a>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -103,7 +105,7 @@ export default function ContactPage() {
 
       <section className="bg-blue-light">
         <div className="mx-auto grid max-w-6xl gap-6 px-6 py-16 lg:grid-cols-2">
-          <div className="flex flex-col overflow-hidden rounded-2xl bg-white">
+          <Reveal variant="scale" className="h-full"><div className="flex h-full flex-col overflow-hidden rounded-2xl bg-white">
             <div className="aspect-video bg-navy/5">
               <iframe
                 title="Fairview Academy location map"
@@ -122,10 +124,10 @@ export default function ContactPage() {
                 {SCHOOL_ADDRESS}
               </p>
             </div>
-          </div>
+          </div></Reveal>
 
           <div className="flex flex-col gap-6">
-            <div className="rounded-2xl bg-white p-6">
+            <Reveal delay={90}><div className="rounded-2xl bg-white p-6">
               <div className="flex items-center gap-2.5">
                 <HugeiconsIcon
                   icon={Clock01Icon}
@@ -149,9 +151,9 @@ export default function ContactPage() {
                   </div>
                 ))}
               </div>
-            </div>
+            </div></Reveal>
 
-            <div className="rounded-2xl bg-white p-6">
+            <Reveal delay={180}><div className="rounded-2xl bg-white p-6">
               <h3 className="text-sm font-medium text-foreground">
                 Direct lines
               </h3>
@@ -167,7 +169,7 @@ export default function ContactPage() {
                   </div>
                 ))}
               </div>
-            </div>
+            </div></Reveal>
           </div>
         </div>
       </section>
@@ -180,9 +182,9 @@ export default function ContactPage() {
           <p className="mt-4 max-w-2xl text-base leading-7 text-foreground/70">
             Fill this in and it opens WhatsApp with your details ready to send.
           </p>
-          <div className="mt-10 max-w-3xl rounded-3xl border border-navy/10 p-6 sm:p-8">
+          <Reveal variant="fade"><div className="mt-10 max-w-3xl rounded-3xl border border-navy/10 p-6 sm:p-8">
             <EnquiryForm />
-          </div>
+          </div></Reveal>
         </div>
       </section>
 

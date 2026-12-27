@@ -6,6 +6,7 @@ import {
   Certificate01Icon,
   ArrowRight02Icon,
 } from "@hugeicons/core-free-icons";
+import Reveal from "@/components/Reveal";
 
 const programs = [
   {
@@ -49,17 +50,15 @@ export default function Academics() {
         </div>
 
         <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {programs.map((program) => (
-            <div
-              key={program.name}
-              className="flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white"
-            >
+          {programs.map((program, i) => (
+            <Reveal key={program.name} delay={i * 110} className="h-full">
+            <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <div className="relative aspect-video bg-blue-light">
                 <Image
                   src={program.image}
                   alt={`${program.name} students at Fairview Academy`}
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
               </div>
               <div className="flex flex-1 flex-col p-6 bg-blue-light">
@@ -84,6 +83,7 @@ export default function Academics() {
                 </a>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -74,7 +74,7 @@ export default function EnquiryForm() {
       </label>
       <button
         type="submit"
-        className="rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700 sm:col-span-2 sm:justify-self-start"
+        className="rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:col-span-2 sm:justify-self-start"
       >
         Send enquiry on WhatsApp
       </button>

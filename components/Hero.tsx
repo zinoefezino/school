@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import Reveal from "@/components/Reveal";
 
 export default function Hero() {
   return (
@@ -27,7 +28,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="/admissions"
-              className="flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+              className="flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               Apply for admission
               <HugeiconsIcon icon={ArrowRight01Icon} size={18} />
@@ -35,15 +36,17 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative aspect-4/5 w-full overflow-hidden rounded-2xl bg-slate-100 shadow-xl ring-1 ring-navy/10 sm:aspect-5/4 lg:aspect-4/5">
-          <Image
-            src="/hero.jpg"
-            alt="Fairview Academy campus"
-            fill
-            priority
-            className="object-cover"
-          />
-        </div>
+        <Reveal variant="scale">
+          <div className="relative aspect-4/5 w-full overflow-hidden rounded-2xl bg-slate-100 shadow-xl ring-1 ring-navy/10 sm:aspect-5/4 lg:aspect-4/5">
+            <Image
+              src="/hero.jpg"
+              alt="Fairview Academy campus"
+              fill
+              priority
+              className="object-cover"
+            />
+          </div>
+        </Reveal>
       </div>
     </section>
   );

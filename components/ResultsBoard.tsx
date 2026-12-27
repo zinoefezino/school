@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 const summary = [
   {
     exam: "WAEC 2025",
@@ -44,11 +46,9 @@ export default function ResultsBoard() {
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-3">
-          {summary.map((item) => (
-            <div
-              key={item.exam}
-              className="rounded-3xl border border-navy/10 bg-white p-6"
-            >
+          {summary.map((item, i) => (
+            <Reveal key={item.exam} delay={i * 110} className="h-full">
+            <div className="h-full rounded-3xl border border-navy/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-navy/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <p className="text-xs font-medium uppercase tracking-wide text-blue">
                 {item.exam}
               </p>
@@ -59,9 +59,11 @@ export default function ResultsBoard() {
                 {item.detail}
               </p>
             </div>
+            </Reveal>
           ))}
         </div>
 
+        <Reveal variant="fade">
         <div className="mt-6 overflow-x-auto rounded-3xl border border-navy/10 bg-white">
           <table className="w-full min-w-105 text-left text-sm">
             <caption className="px-6 pt-6 text-left text-base font-medium text-foreground">
@@ -97,6 +99,7 @@ export default function ResultsBoard() {
             </tbody>
           </table>
         </div>
+        </Reveal>
 
         <p className="mt-4 text-xs text-foreground/45">
           Sample results for this preview website. Your school replaces these

@@ -14,12 +14,79 @@
   --color-navy: var(--color-navy);
   --color-blue: var(--color-blue);
   --color-blue-light: var(--color-blue-light);
-  --font-sans: var(--font-switzer);
-  --font-mono: var(--font-geist-mono);
+  /* Body/UI sans and heading serif, loaded in app/layout.tsx */
+  --font-sans: var(--font-public-sans);
+  --font-serif: var(--font-fraunces);
+  --font-display: var(--font-fraunces);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-switzer), Arial, Helvetica, sans-serif;
+  font-family: var(--font-public-sans), Arial, Helvetica, sans-serif;
+}
+
+/* All headings use Fraunces site-wide; weight/size still come from
+   the Tailwind classes on each heading. Slight negative tracking
+   and optical sizing keep large serif headlines tight and crisp. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+/* Scroll-reveal for cards, images and containers only (components/Reveal.tsx).
+   Headings and body text are never animated. Transform/opacity only,
+   so there is no layout shift. */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-scale {
+  transform: scale(0.96) translateY(14px);
+}
+
+.reveal-fade {
+  transform: none;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Progress bars inside a revealed container fill once it appears. */
+.reveal .bar-fill {
+  width: 0;
+  transition: width 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.35s;
+}
+
+.reveal.is-visible .bar-fill {
+  width: var(--bar-w, 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-scale,
+  .reveal-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .reveal .bar-fill {
+    width: var(--bar-w, 100%);
+    transition: none;
+  }
 }
