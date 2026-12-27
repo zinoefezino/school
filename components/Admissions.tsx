@@ -6,7 +6,7 @@ const steps = [
     number: "01",
     title: "Submit your application",
     description:
-      "Fill out the online form and upload the required documents or visit us directly in school.",
+      "Send the enquiry form or a WhatsApp message, then bring the required documents when you visit us in Warri.",
   },
   {
     number: "02",
@@ -33,7 +33,7 @@ export default function Admissions() {
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
         <div className="max-w-xl">
           <h2 className="text-3xl font-bold leading-tight text-foreground">
-            How to join School
+            How to apply to Fairview Academy
           </h2>
           <p className="mt-4 text-base leading-7 text-foreground/70">
             Four steps from application to your child&apos;s first day.
@@ -61,13 +61,21 @@ export default function Admissions() {
           ))}
         </div>
 
-        <a
-          href="/admissions"
-          className="mt-14 inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700"
-        >
-          Start your application
-          <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
-        </a>
+        <div className="mt-14 flex flex-wrap gap-4">
+          <a
+            href="/admissions"
+            className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+          >
+            Start your application
+            <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
+          </a>
+          <a
+            href="/admissions#fees"
+            className="inline-flex items-center gap-2 rounded-full border border-navy/20 px-6 py-3 text-sm font-medium text-navy transition-colors hover:bg-blue-light"
+          >
+            See sample school fees
+          </a>
+        </div>
       </div>
     </section>
   );

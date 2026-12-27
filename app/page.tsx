@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import LatestNews from "@/components/LatestNews";
 import WhyUs from "@/components/WhyUs";
+import Testimonials from "@/components/Testimonials";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
       <WhyUs />
       <Academics />
       <Admissions />
+      <Testimonials />
       <LatestNews />
       <Gallery />
       <Footer />

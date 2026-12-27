@@ -4,6 +4,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon, Calendar03Icon } from "@hugeicons/core-free-icons";
 import { connectDB } from "../lib/mongodb";
 import NewsPost from "../models/NewsPost";
+import { sampleNews } from "../lib/sampleNews";
 
 type NewsCard = {
   _id: string;
@@ -21,11 +22,18 @@ function formatDate(value?: string | Date) {
 
 export default async function LatestNews() {
   await connection();
-  await connectDB();
-  const posts = (await NewsPost.find({ status: "PUBLISHED" })
-    .sort({ publishedAt: -1, createdAt: -1 })
-    .limit(3)
-    .lean()) as unknown as NewsCard[];
+  let posts: NewsCard[] = [];
+  try {
+    await connectDB();
+    posts = (await NewsPost.find({ status: "PUBLISHED" })
+      .sort({ publishedAt: -1, createdAt: -1 })
+      .limit(3)
+      .lean()) as unknown as NewsCard[];
+  } catch {
+    posts = [];
+  }
+  const usingSample = posts.length === 0;
+  if (usingSample) posts = sampleNews;
 
   return (
     <section id="news" className="bg-blue-light/35">
@@ -39,8 +47,8 @@ export default async function LatestNews() {
               Latest school news and events
             </h2>
             <p className="mt-4 text-base leading-7 text-foreground/70">
-              Follow public updates, celebrations, and important stories from
-              our school.
+              Follow admissions updates, celebrations, and important stories
+              from Fairview Academy in Warri.
             </p>
           </div>
           <Link
@@ -52,11 +60,6 @@ export default async function LatestNews() {
           </Link>
         </div>
 
-        {posts.length === 0 ? (
-          <p className="mt-10 rounded-3xl bg-white p-8 text-sm text-foreground/60">
-            No public news has been published yet.
-          </p>
-        ) : (
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {posts.map((post) => (
               <Link
@@ -94,6 +97,11 @@ export default async function LatestNews() {
               </Link>
             ))}
           </div>
+        {usingSample && (
+          <p className="mt-4 text-xs text-foreground/45">
+            Sample news for this preview website. Your school&apos;s real
+            stories will appear here once published.
+          </p>
         )}
       </div>
     </section>

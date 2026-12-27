@@ -53,8 +53,8 @@ const leadership = [
 
 const accreditations = [
   "Ministry of Education, Delta State",
-  "WAEC Approved Examination Centre",
-  "NECO Approved Examination Centre",
+  "WAEC examination preparation",
+  "NECO examination preparation",
   "Nigerian Association of Private Schools",
 ];
 
@@ -76,7 +76,7 @@ export default function AboutPage() {
 
         <div className="relative z-10 mx-auto max-w-6xl px-6 py-16 lg:py-20">
           <h1 className="max-w-2xl text-3xl font-medium leading-tight text-white sm:text-4xl">
-            Twenty years of shaping confident, capable students
+            Nursery to SS3 education in Warri since 2005
           </h1>
           <p className="mt-4 max-w-xl text-base leading-7 text-white/70">
             Fairview Academy was founded on a simple idea: every student learns
@@ -98,18 +98,18 @@ export default function AboutPage() {
           </div>
           <div>
             <h2 className="text-2xl font-medium leading-tight text-foreground">
-              Our story
+              Fairview Academy&apos;s story since 2005
             </h2>
             <p className="mt-4 text-base leading-7 text-foreground/70">
-              Fairview Academy opened its doors in 2005 with two classrooms and
-              thirty students. What started as a small neighborhood school grew,
+              Fairview Academy opened its doors in Warri in 2005 with two
+              classrooms and thirty students. What started as a small neighborhood school grew,
               term by term, into a full early years through SS3 institution
               built on the same founding belief that individual attention
               matters more than class size alone.
             </p>
             <p className="mt-4 text-base leading-7 text-foreground/70">
-              Today, over a thousand students pass through our gates each
-              morning. What hasn&apos;t changed is the commitment behind it:
+              Today, over a thousand students pass through our gates in Warri
+              each morning. What hasn&apos;t changed is the commitment behind it:
               small classes, teachers who know every student by name, and a
               campus where kids actually want to be.
             </p>
@@ -144,7 +144,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
           <div className="max-w-xl">
             <h2 className="text-2xl font-medium leading-tight text-foreground">
-              What guides us
+              Our values at Fairview Academy
             </h2>
             <p className="mt-4 text-base leading-7 text-foreground/70">
               Four principles that shape how we teach and how we run this
@@ -177,10 +177,10 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
           <div className="max-w-xl">
             <h2 className="text-2xl font-medium leading-tight text-foreground">
-              School leadership
+              Fairview Academy leadership
             </h2>
             <p className="mt-4 text-base leading-7 text-foreground/70">
-              The team responsible for the daily running of Fairview.
+              The team responsible for the daily running of Fairview Academy.
             </p>
           </div>
 
@@ -216,7 +216,7 @@ export default function AboutPage() {
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <p className="text-center text-sm font-medium text-foreground/50">
-            Accredited and recognized by
+            Accreditations and affiliations (sample)
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             {accreditations.map((item) => (
@@ -228,6 +228,10 @@ export default function AboutPage() {
               </span>
             ))}
           </div>
+          <p className="mt-4 text-center text-xs text-foreground/45">
+            Sample school profile for this preview website. Replace with your
+            school&apos;s real history, leadership and accreditations.
+          </p>
         </div>
       </section>
 
@@ -235,7 +239,7 @@ export default function AboutPage() {
       <section className="bg-navy">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 py-16 text-center">
           <h2 className="max-w-lg text-2xl font-medium leading-tight text-white">
-            Ready to see Fairview for yourself?
+            Ready to see Fairview Academy for yourself?
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a

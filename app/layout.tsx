@@ -107,9 +107,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "School",
+  title: "Fairview Academy, Warri | Nursery, Primary & Secondary School",
   description:
-    " School is a private school that blends strong academics with hands-on learning, guiding students from foundation years through to graduation.",
+    "Fairview Academy is a nursery, primary and secondary school in Warri, Delta State. See sample term fees, term dates and admissions steps, or chat with us on WhatsApp.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight01Icon, BookOpen01Icon } from "@hugeicons/core-free-icons";
+import { ArrowRight01Icon, WhatsappIcon } from "@hugeicons/core-free-icons";
+import { WHATSAPP_URL } from "@/lib/site";
 
 export default function Hero() {
   return (
@@ -10,34 +11,37 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto grid min-h-svh max-w-6xl items-center gap-12 px-6 py-20 sm:min-h-140 lg:grid-cols-2 lg:py-28">
         <div className="max-w-xl">
-          {/* <span className="text-sm font-medium uppercase tracking-wide text-blue">
-            Fairview Academy
-          </span> */}
+          <span className="text-sm font-medium uppercase tracking-wide text-blue">
+            Nursery, primary &amp; secondary school in Warri
+          </span>
 
-          <h1 className="mt-4 text-4xl font-bold leading-tight text-blue sm:text-5xl lg:text-6xl">
-            FAIRVIEW GROUP OF SCHOOLS
+          <h1 className="mt-4 text-4xl font-bold uppercase leading-tight text-blue sm:text-5xl lg:text-6xl">
+            Fairview Academy
           </h1>
 
           <p className="mt-5 max-w-md text-base leading-7 text-slate-600 sm:text-lg">
-            We blend strong academics with practical learning, guiding students
-            from foundation years through to graduation.
+            A nursery to SS3 school in Warri, Delta State, blending strong
+            academics with practical learning. Sample term fees start from
+            ₦85,000, with instalment options for parents.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
-              href="#admissions"
+              href="/admissions"
               className="flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700"
             >
-              ADMISSION
+              Apply for admission
               <HugeiconsIcon icon={ArrowRight01Icon} size={18} />
             </a>
 
             <a
-              href="/about"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-2 rounded-full border border-navy/20 bg-white/75 px-6 py-3 text-sm font-medium text-navy backdrop-blur transition-colors hover:bg-white"
             >
-              <HugeiconsIcon icon={BookOpen01Icon} size={18} />
-              LEARN MORE
+              <HugeiconsIcon icon={WhatsappIcon} size={18} />
+              Chat on WhatsApp
             </a>
           </div>
         </div>
