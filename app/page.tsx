@@ -5,6 +5,8 @@ import Gallery from "@/components/Gallery";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import LatestNews from "@/components/LatestNews";
+import ParentPortal from "@/components/ParentPortal";
+import ResultsBoard from "@/components/ResultsBoard";
 import WhyUs from "@/components/WhyUs";
 import Testimonials from "@/components/Testimonials";
 
@@ -15,6 +17,8 @@ export default function Home() {
       <Hero />
       <WhyUs />
       <Academics />
+      <ResultsBoard />
+      <ParentPortal />
       <Admissions />
       <Testimonials />
       <LatestNews />
