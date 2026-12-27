@@ -37,7 +37,19 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-white">
+    <>
+      {/* Sample bar: slim, static (scrolls away; only the header below
+          is sticky). One line at 360px — short text, no wrapping. */}
+      <a
+        href="https://www.zeewebstudio.com/samples"
+        className="block w-full max-w-full overflow-hidden bg-navy px-4 py-1.5 text-center text-[13px] leading-5 whitespace-nowrap text-white transition-colors hover:bg-blue"
+      >
+        Sample website by{" "}
+        <span className="font-semibold underline underline-offset-2">
+          Zee Web Studio
+        </span>
+      </a>
+      <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="text-lg font-medium">Fairview Academy</span>
@@ -199,7 +211,8 @@ export default function Header() {
             Apply now
           </a>
         </div>
-      </aside>
-    </header>
+        </aside>
+      </header>
+    </>
   );
 }
