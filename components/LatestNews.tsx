@@ -41,10 +41,7 @@ export default async function LatestNews() {
       <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div className="max-w-xl">
-            {/* <p className="text-sm font-medium uppercase tracking-wide text-blue">
-              News
-            </p> */}
-            <h2 className="mt-2 text-3xl font-bold leading-tight text-foreground">
+            <h2 className="text-3xl font-bold leading-tight text-foreground">
               Latest school news and events
             </h2>
             <p className="mt-4 text-base leading-7 text-foreground/70">
@@ -54,7 +51,7 @@ export default async function LatestNews() {
           </div>
           <Link
             href="/news"
-            className="inline-flex items-center gap-2 rounded-full bg-blue px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            className="inline-flex items-center gap-2 rounded-full border border-blue bg-blue px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-700 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             View all news
             <HugeiconsIcon icon={ArrowRight02Icon} size={16} />

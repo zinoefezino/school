@@ -20,10 +20,7 @@ export default function StaffPortalPage() {
               <HugeiconsIcon icon={Briefcase01Icon} size={24} />
             </span>
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-blue">
-                Staff portal
-              </p>
-              <h1 className="mt-1 text-2xl font-medium text-slate-900">
+              <h1 className="text-2xl font-medium text-slate-900">
                 Sign in
               </h1>
             </div>

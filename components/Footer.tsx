@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   WhatsappIcon,
@@ -25,95 +26,143 @@ const resources = [
   { label: "Contact admissions", href: "/contact" },
 ];
 
+/**
+ * Footer links, contact and copyright sit on plain navy. Only the last
+ * strip at the very bottom — under the copyright line — carries a campus
+ * photograph behind the huge stacked Fairview Academy name, Aurelia-style,
+ * with a navy overlay on that strip only so the name stays readable. The
+ * name is plain text (never animated) and sized in viewport units so it
+ * cannot overflow a phone.
+ */
 export default function Footer() {
   return (
     <>
-    <footer className="bg-navy">
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <span className="text-lg font-medium text-white">Fairview Academy</span>
+      <footer className="overflow-hidden bg-navy text-white">
+        <div className="mx-auto max-w-6xl px-6 pt-16 pb-10 sm:pt-20">
+          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <p className="text-lg font-semibold">Fairview Academy</p>
+              <p className="mt-4 max-w-xs text-sm leading-6 text-white/75">
+                A nursery, primary and secondary school in Warri, Delta
+                State, building confident learners from foundation years to
+                SS3.
+              </p>
+              <a
+                href="/admissions"
+                className="mt-6 inline-flex items-center gap-2 rounded-full border border-white bg-white px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:border-blue-light hover:bg-blue-light"
+              >
+                Apply now
+              </a>
             </div>
-            <p className="mt-4 max-w-xs text-sm leading-6 text-white/60">
-              A nursery, primary and secondary school in Warri, Delta State,
-              building confident learners from foundation years to SS3.
+
+            <nav aria-label="Footer quick links">
+              <h3 className="text-sm font-semibold">Quick links</h3>
+              <ul className="mt-4 flex flex-col gap-3">
+                {quickLinks.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="text-sm text-white/75 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Footer resources">
+              <h3 className="text-sm font-semibold">Resources</h3>
+              <ul className="mt-4 flex flex-col gap-3">
+                {resources.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="text-sm text-white/75 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div>
+              <h3 className="text-sm font-semibold">Get in touch</h3>
+              <ul className="mt-4 flex flex-col gap-3 text-sm text-white/75">
+                <li className="flex items-start gap-2.5">
+                  <HugeiconsIcon
+                    icon={Location01Icon}
+                    size={18}
+                    className="mt-0.5 shrink-0 text-[#93c5fd]"
+                  />
+                  <span>{SCHOOL_ADDRESS}</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <HugeiconsIcon
+                    icon={Call02Icon}
+                    size={18}
+                    className="shrink-0 text-[#93c5fd]"
+                  />
+                  <a href={SCHOOL_PHONE_TEL} className="hover:text-white">
+                    {SCHOOL_PHONE_DISPLAY}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-14 flex flex-col gap-3 border-t border-white/20 pt-6 text-xs leading-6 text-white/70 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {new Date().getFullYear()} Fairview Academy. All rights
+              reserved.
             </p>
+            <a
+              href="https://www.zeewebstudio.com/samples"
+              className="font-medium text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline"
+            >
+              Sample website by Zee Web Studio
+            </a>
           </div>
 
-          <div>
-            <h3 className="text-sm font-medium text-white">Quick links</h3>
-            <ul className="mt-4 flex flex-col gap-3">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-white/60 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-medium text-white">Resources</h3>
-            <ul className="mt-4 flex flex-col gap-3">
-              {resources.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-white/60 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-medium text-white">Get in touch</h3>
-            <ul className="mt-4 flex flex-col gap-3 text-sm text-white/60">
-              <li className="flex items-start gap-2.5">
-                <HugeiconsIcon
-                  icon={Location01Icon}
-                  size={18}
-                  className="mt-0.5 shrink-0"
-                />
-                <span>{SCHOOL_ADDRESS}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <HugeiconsIcon
-                  icon={Call02Icon}
-                  size={18}
-                  className="shrink-0"
-                />
-                <a href={SCHOOL_PHONE_TEL} className="hover:text-white">
-                  {SCHOOL_PHONE_DISPLAY}
-                </a>
-              </li>
-            </ul>
-          </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-white/50">
-            © {new Date().getFullYear()} Fairview Academy. All rights reserved.
+        {/* Bottom strip only: campus photo behind the huge name. */}
+        <div className="relative isolate overflow-hidden">
+          <Image
+            src="/hero.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="absolute inset-0 -z-20 object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-linear-to-b from-[#0a1f45]/88 via-[#123c82]/82 to-[#0a1f45]/92"
+          />
+          <p
+            aria-hidden="true"
+            className="mx-auto max-w-6xl px-6 py-10 text-left font-bold leading-[0.88] tracking-[-0.03em] text-white sm:py-14"
+            style={{ fontFamily: "var(--font-jakarta), var(--font-inter), sans-serif" }}
+          >
+            <span className="block text-[16.5vw] lg:text-[10.5rem]">Fairview</span>
+            <span className="block text-[16.5vw] text-white/85 lg:text-[10.5rem]">
+              Academy
+            </span>
           </p>
         </div>
-      </div>
-    </footer>
-    <a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with Fairview Academy on WhatsApp"
-      className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-lg shadow-black/25 transition-transform hover:scale-105"
-    >
-      <HugeiconsIcon icon={WhatsappIcon} size={28} />
-    </a>
+      </footer>
+
+      {/* WhatsApp: icon only, fixed clear of the footer content. */}
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Fairview Academy on WhatsApp"
+        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-[#25d366] bg-[#25d366] text-white shadow-lg shadow-black/25 transition-transform hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
+      >
+        <HugeiconsIcon icon={WhatsappIcon} size={28} />
+      </a>
     </>
   );
 }

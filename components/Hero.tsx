@@ -11,11 +11,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto grid min-h-svh max-w-6xl items-center gap-12 px-6 py-20 sm:min-h-140 lg:grid-cols-2 lg:py-28">
         <div className="max-w-xl">
-          <span className="text-sm font-medium uppercase tracking-wide text-blue">
-            Nursery, primary &amp; secondary school in Warri
-          </span>
-
-          <h1 className="mt-4 text-4xl font-bold uppercase leading-tight text-blue sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-bold uppercase leading-tight text-blue sm:text-5xl lg:text-6xl">
             Fairview Academy
           </h1>
 
@@ -28,7 +24,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="/admissions"
-              className="flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="flex items-center gap-2 rounded-full border border-blue bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-700 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               Apply for admission
               <HugeiconsIcon icon={ArrowRight01Icon} size={18} />

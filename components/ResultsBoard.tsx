@@ -49,7 +49,7 @@ export default function ResultsBoard() {
           {summary.map((item, i) => (
             <Reveal key={item.exam} delay={i * 110} className="h-full">
             <div className="h-full rounded-3xl border border-navy/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-navy/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-              <p className="text-xs font-medium uppercase tracking-wide text-blue">
+              <p className="text-sm font-semibold text-blue">
                 {item.exam}
               </p>
               <p className="mt-3 text-4xl font-bold text-foreground">
@@ -70,7 +70,7 @@ export default function ResultsBoard() {
               Top students, 2025
             </caption>
             <thead>
-              <tr className="border-b border-navy/10 text-xs uppercase tracking-wide text-foreground/50">
+              <tr className="border-b border-navy/10 text-xs font-medium text-foreground/50">
                 <th scope="col" className="px-6 py-4 font-medium">
                   Student
                 </th>

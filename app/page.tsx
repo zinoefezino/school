@@ -1,5 +1,6 @@
 import Academics from "@/components/Academics";
 import Admissions from "@/components/Admissions";
+import FinalCta from "@/components/FinalCta";
 import Footer from "@/components/Footer";
 import Gallery from "@/components/Gallery";
 import Header from "@/components/Header";
@@ -23,6 +24,7 @@ export default function Home() {
       <Testimonials />
       <LatestNews />
       <Gallery />
+      <FinalCta />
       <Footer />
       <main className="flex-1" />
     </div>
