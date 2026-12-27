@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import Reveal from "@/components/Reveal";
 
 const steps = [
   {
@@ -42,7 +43,8 @@ export default function Admissions() {
 
         <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, i) => (
-            <div key={step.number} className="relative pl-0">
+            <Reveal key={step.number} delay={i * 110}>
+            <div className="relative pl-0">
               <div className="flex items-center gap-3">
                 <span className="text-sm font-medium text-blue">
                   {step.number}
@@ -58,20 +60,21 @@ export default function Admissions() {
                 {step.description}
               </p>
             </div>
+            </Reveal>
           ))}
         </div>
 
         <div className="mt-14 flex flex-wrap gap-4">
           <a
             href="/admissions"
-            className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             Start your application
             <HugeiconsIcon icon={ArrowRight02Icon} size={16} />
           </a>
           <a
             href="/admissions#fees"
-            className="inline-flex items-center gap-2 rounded-full border border-navy/20 px-6 py-3 text-sm font-medium text-navy transition-colors hover:bg-blue-light"
+            className="inline-flex items-center gap-2 rounded-full border border-navy/20 px-6 py-3 text-sm font-medium text-navy transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-light motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             See sample school fees
           </a>

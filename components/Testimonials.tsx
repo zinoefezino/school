@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 const testimonials = [
   {
     quote:
@@ -33,11 +35,9 @@ export default function Testimonials() {
           </p>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {testimonials.map((item) => (
-            <figure
-              key={item.name}
-              className="flex flex-col rounded-3xl border border-navy/10 bg-blue-light/35 p-6"
-            >
+          {testimonials.map((item, i) => (
+            <Reveal key={item.name} delay={i * 110} className="h-full">
+            <figure className="flex h-full flex-col rounded-3xl border border-navy/10 bg-blue-light/35 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-navy/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
               <blockquote className="flex-1 text-sm leading-7 text-foreground/80">
                 &ldquo;{item.quote}&rdquo;
               </blockquote>
@@ -46,6 +46,7 @@ export default function Testimonials() {
                 <span className="block text-foreground/55">{item.detail}</span>
               </figcaption>
             </figure>
+            </Reveal>
           ))}
         </div>
         <p className="mt-4 text-xs text-foreground/45">

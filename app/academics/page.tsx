@@ -9,6 +9,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import Reveal from "@/components/Reveal";
 
 const stages = [
   {
@@ -78,15 +79,17 @@ export default function AcademicsPage() {
                 continuous assessment, and parent visible progress.
               </p>
             </div>
-            <div className="relative h-80 overflow-hidden rounded-3xl bg-blue-light shadow-sm lg:h-96">
+            <Reveal variant="scale">
+            <div className="group relative h-80 overflow-hidden rounded-3xl bg-blue-light shadow-sm lg:h-96">
               <Image
                 src="/hero2.jpg"
                 alt="Students learning in school"
                 fill
                 priority
-                className="object-cover"
+                className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
             </div>
+            </Reveal>
           </div>
         </section>
 
@@ -102,17 +105,15 @@ export default function AcademicsPage() {
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {stages.map((stage) => (
-              <article
-                key={stage.title}
-                className="overflow-hidden rounded-3xl border border-navy/10 bg-white"
-              >
+            {stages.map((stage, i) => (
+              <Reveal key={stage.title} delay={i * 110} className="h-full">
+              <article className="group h-full overflow-hidden rounded-3xl border border-navy/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-navy/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                 <div className="relative h-52 bg-blue-light">
                   <Image
                     src={stage.image}
                     alt={stage.title}
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   />
                 </div>
                 <div className="p-6">
@@ -130,6 +131,7 @@ export default function AcademicsPage() {
                   </p>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -151,11 +153,9 @@ export default function AcademicsPage() {
               </p>
             </div>
             <div className="grid gap-3">
-              {approach.map((item) => (
-                <div
-                  key={item}
-                  className="flex items-start gap-3 rounded-2xl bg-white p-4 text-sm text-foreground/70"
-                >
+              {approach.map((item, i) => (
+                <Reveal key={item} delay={i * 70}>
+                <div className="flex items-start gap-3 rounded-2xl bg-white p-4 text-sm text-foreground/70">
                   <HugeiconsIcon
                     icon={CheckmarkCircle02Icon}
                     size={18}
@@ -163,6 +163,7 @@ export default function AcademicsPage() {
                   />
                   {item}
                 </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -182,20 +183,19 @@ export default function AcademicsPage() {
             </div>
             <a
               href="/admissions"
-              className="rounded-full bg-blue px-6 py-3 text-sm font-medium text-white hover:bg-blue-700"
+              className="inline-block rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               Ask about admission
             </a>
           </div>
 
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {subjects.map((subject) => (
-              <div
-                key={subject}
-                className="rounded-2xl border border-navy/10 bg-white px-4 py-3 text-sm font-medium text-foreground"
-              >
+            {subjects.map((subject, i) => (
+              <Reveal key={subject} delay={(i % 4) * 60}>
+              <div className="rounded-2xl border border-navy/10 bg-white px-4 py-3 text-sm font-medium text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-blue/40 hover:bg-blue-light/60 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                 {subject}
               </div>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -211,7 +211,7 @@ export default function AcademicsPage() {
                 Replace with your school&apos;s approved calendar.
               </p>
             </div>
-            <div className="mt-10 overflow-x-auto rounded-3xl border border-navy/10 bg-white">
+            <Reveal variant="fade"><div className="mt-10 overflow-x-auto rounded-3xl border border-navy/10 bg-white">
               <table className="w-full min-w-[560px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-navy/10 text-foreground/55">
@@ -238,7 +238,7 @@ export default function AcademicsPage() {
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </div></Reveal>
             <p className="mt-4 text-xs text-foreground/45">
               Sample term dates. Mid-term breaks, public holidays and exam
               weeks are shared with parents through the school portal.

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   CalendarCheck01Icon,
@@ -7,6 +8,7 @@ import {
   WhatsappIcon,
 } from "@hugeicons/core-free-icons";
 import { whatsappUrl } from "@/lib/site";
+import Reveal from "@/components/Reveal";
 
 const features = [
   {
@@ -56,8 +58,9 @@ export default function ParentPortal() {
           </p>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {features.map((feature) => (
-              <div key={feature.title}>
+            {features.map((feature, i) => (
+              <Reveal key={feature.title} delay={i * 90}>
+              <div>
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white">
                   <HugeiconsIcon icon={feature.icon} size={22} />
                 </span>
@@ -68,6 +71,7 @@ export default function ParentPortal() {
                   {feature.description}
                 </p>
               </div>
+              </Reveal>
             ))}
           </div>
 
@@ -77,13 +81,14 @@ export default function ParentPortal() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-10 inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
+            className="mt-10 inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 hover:shadow-lg hover:shadow-blue/30 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             <HugeiconsIcon icon={WhatsappIcon} size={18} />
             Get this for your school
           </a>
         </div>
 
+        <Reveal variant="scale">
         <div
           aria-label="Sample parent portal dashboard"
           className="rounded-3xl bg-white p-6 shadow-xl sm:p-8"
@@ -113,7 +118,7 @@ export default function ParentPortal() {
               <p className="text-sm font-semibold text-blue">96%</p>
             </div>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-white">
-              <div className="h-full w-[96%] rounded-full bg-blue" />
+              <div className="bar-fill h-full rounded-full bg-blue" style={{ "--bar-w": "96%" } as CSSProperties} />
             </div>
             <p className="mt-3 text-xs text-foreground/60">
               Present today · marked in at 7:42am
@@ -141,6 +146,7 @@ export default function ParentPortal() {
             child&apos;s real records.
           </p>
         </div>
+        </Reveal>
       </div>
     </section>
   );

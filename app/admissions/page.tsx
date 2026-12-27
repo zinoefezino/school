@@ -7,6 +7,7 @@ import {
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import EnquiryForm from "../../components/EnquiryForm";
+import Reveal from "@/components/Reveal";
 
 const steps = [
   {
@@ -69,21 +70,23 @@ export default function AdmissionsPage() {
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
                   href="#fees"
-                  className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white hover:bg-blue-700"
+                  className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue/25 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   See sample school fees
                 </a>
               </div>
             </div>
-            <div className="relative h-80 overflow-hidden rounded-3xl bg-blue-light shadow-sm lg:h-96">
+            <Reveal variant="scale">
+            <div className="group relative h-80 overflow-hidden rounded-3xl bg-blue-light shadow-sm lg:h-96">
               <Image
                 src="/hero6.jpeg"
                 alt="Students on campus"
                 fill
                 priority
-                className="object-cover"
+                className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
             </div>
+            </Reveal>
           </div>
         </section>
 
@@ -100,11 +103,9 @@ export default function AdmissionsPage() {
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step) => (
-              <article
-                key={step.number}
-                className="rounded-3xl border border-navy/10 bg-white p-6"
-              >
+            {steps.map((step, i) => (
+              <Reveal key={step.number} delay={i * 110} className="h-full">
+              <article className="h-full rounded-3xl border border-navy/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-navy/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                 <span className="text-sm font-semibold text-blue">
                   {step.number}
                 </span>
@@ -115,6 +116,7 @@ export default function AdmissionsPage() {
                   {step.description}
                 </p>
               </article>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -134,11 +136,9 @@ export default function AdmissionsPage() {
               </p>
             </div>
             <div className="grid gap-3">
-              {requirements.map((item) => (
-                <div
-                  key={item}
-                  className="flex items-start gap-3 rounded-2xl bg-white p-4 text-sm text-foreground/70"
-                >
+              {requirements.map((item, i) => (
+                <Reveal key={item} delay={i * 70}>
+                <div className="flex items-start gap-3 rounded-2xl bg-white p-4 text-sm text-foreground/70">
                   <HugeiconsIcon
                     icon={CheckmarkCircle02Icon}
                     size={18}
@@ -146,6 +146,7 @@ export default function AdmissionsPage() {
                   />
                   {item}
                 </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -167,13 +168,12 @@ export default function AdmissionsPage() {
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {notes.map((note) => (
-                <div
-                  key={note}
-                  className="rounded-3xl border border-navy/10 bg-white p-5 text-sm leading-6 text-foreground/70"
-                >
+              {notes.map((note, i) => (
+                <Reveal key={note} delay={i * 90} className="h-full">
+                <div className="h-full rounded-3xl border border-navy/10 bg-white p-5 text-sm leading-6 text-foreground/70 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-navy/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                   {note}
                 </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -189,7 +189,7 @@ export default function AdmissionsPage() {
               before they visit. Replace with your school&apos;s real fees.
             </p>
           </div>
-          <div className="mt-10 overflow-x-auto rounded-3xl border border-navy/10 bg-white">
+          <Reveal variant="fade"><div className="mt-10 overflow-x-auto rounded-3xl border border-navy/10 bg-white">
             <table className="w-full min-w-[560px] text-left text-sm">
               <thead>
                 <tr className="border-b border-navy/10 text-foreground/55">
@@ -221,7 +221,7 @@ export default function AdmissionsPage() {
                 </tr>
               </tbody>
             </table>
-          </div>
+          </div></Reveal>
           <p className="mt-4 max-w-3xl text-sm leading-6 text-foreground/60">
             Sample fees exclude uniforms, books, transport and external exam
             fees. Parents can pay by bank transfer or through the parent
@@ -241,9 +241,9 @@ export default function AdmissionsPage() {
                 available places and a visit time.
               </p>
             </div>
-            <div className="mt-10 max-w-3xl rounded-3xl bg-white p-6 sm:p-8">
+            <Reveal variant="fade"><div className="mt-10 max-w-3xl rounded-3xl bg-white p-6 sm:p-8">
               <EnquiryForm />
-            </div>
+            </div></Reveal>
           </div>
         </section>
       </main>
