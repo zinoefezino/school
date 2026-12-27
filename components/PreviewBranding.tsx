@@ -15,10 +15,17 @@
  *
  * How it works:
  *   - Branding arrives as URL params on load
- *     (?name=PowerHouse+Gym&city=Warri&color=%23c6873a) and then as
- *     postMessage { type: "zee-preview", name, city, color } from
+ *     (?name=PowerHouse+Gym&city=Warri&color=%23c6873a&font=Archivo)
+ *     and then as postMessage
+ *     { type: "zee-preview", name, city, color, font } from
  *     zeewebstudio.com on every change. Only zeewebstudio.com (plus
  *     localhost / Vercel previews for testing) is accepted.
+ *   - Font: only the allowlisted families in ALLOWED_FONTS below are
+ *     accepted. The chosen Google Font is loaded on demand and applied
+ *     to headings and body by overriding this site's next/font CSS
+ *     variables (--font-jakarta / --font-inter, see app/layout.tsx and
+ *     app/globals.css). An empty, missing or unlisted font removes the
+ *     override and restores the site's default fonts.
  *   - Name/city: every text occurrence of CONFIG.originalNames /
  *     CONFIG.originalCity on the page (and the document title) is
  *     replaced with the visitor's name/city. Originals are remembered,
@@ -51,7 +58,47 @@ const CONFIG = {
 
 import { useEffect } from "react";
 
-type Branding = { name: string; city: string; color: string };
+type Branding = { name: string; city: string; color: string; font: string };
+
+// The only font families the customiser may switch this site to.
+// Keys are the canonical family names; anything else (including an
+// empty/missing font) means "site default" and clears the override.
+// `stack` is the font-family value applied while the font is active.
+const ALLOWED_FONTS: Record<string, { href: string; stack: string }> = {
+  Inter: {
+    href: "https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..800;1,400..800&display=swap",
+    stack: "'Inter', Arial, Helvetica, sans-serif",
+  },
+  "Plus Jakarta Sans": {
+    href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap",
+    stack: "'Plus Jakarta Sans', Arial, Helvetica, sans-serif",
+  },
+  "Playfair Display": {
+    href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap",
+    stack: "'Playfair Display', Georgia, 'Times New Roman', serif",
+  },
+  Archivo: {
+    href: "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..800;1,400..800&display=swap",
+    stack: "'Archivo', Arial, Helvetica, sans-serif",
+  },
+};
+
+// Match a requested font against the allowlist, tolerating case and
+// separator differences ("playfair-display", "Playfair+Display").
+// Returns the canonical family name, or "" for default/invalid.
+function cleanFont(value: unknown): string {
+  if (typeof value !== "string") return "";
+  const wanted = value
+    .trim()
+    .toLowerCase()
+    .replace(/[+_-]+/g, " ")
+    .replace(/\s+/g, " ");
+  if (!wanted) return "";
+  for (const family of Object.keys(ALLOWED_FONTS)) {
+    if (family.toLowerCase() === wanted) return family;
+  }
+  return "";
+}
 
 const ALLOWED_ORIGINS = new Set([
   "https://www.zeewebstudio.com",
@@ -90,12 +137,14 @@ function parseBranding(raw: {
   name?: unknown;
   city?: unknown;
   color?: unknown;
+  font?: unknown;
 }): Branding {
   const color = clean(raw.color, 7);
   return {
     name: clean(raw.name, 80),
     city: clean(raw.city, 60),
     color: HEX.test(color) ? color.toLowerCase() : "",
+    font: cleanFont(raw.font),
   };
 }
 
@@ -140,9 +189,26 @@ const HELPER_CSS = `
 [data-preview-brand-border]{border-color:var(--preview-brand)!important}
 `;
 
+const FONT_LINK_ID = "zee-preview-font";
+const FONT_STYLE_ID = "zee-preview-font-style";
+// Belt and braces on top of the CSS-variable override in applyFont:
+// guarantees headings/body actually switch even if a future edit adds
+// font-family rules that no longer read those variables. break-word
+// keeps long headings wrapping inside a narrow phone screen instead
+// of pushing sideways in a wider display face.
+const FONT_CSS = `
+html[data-zee-preview-font] body,
+html[data-zee-preview-font] h1,
+html[data-zee-preview-font] h2,
+html[data-zee-preview-font] h3,
+html[data-zee-preview-font] h4,
+html[data-zee-preview-font] h5,
+html[data-zee-preview-font] h6{font-family:var(--preview-font)!important;overflow-wrap:break-word}
+`;
+
 export default function PreviewBranding() {
   useEffect(() => {
-    let current: Branding = { name: "", city: "", color: "" };
+    let current: Branding = { name: "", city: "", color: "", font: "" };
     let applying = false;
     const originalTitle = document.title;
     // Original text of every text node we have touched, so a new
@@ -250,12 +316,57 @@ export default function PreviewBranding() {
       });
     }
 
+    // Load the chosen Google Font and point this site's font variables
+    // at it: --font-jakarta drives headings and Tailwind's
+    // font-serif/font-display, --font-inter drives body text and
+    // font-sans (app/layout.tsx, app/globals.css). Inline variables on
+    // <html> win over the next/font classes on the same element.
+    // Empty/invalid font removes every override, restoring defaults.
+    function applyFont(font: string) {
+      const root = document.documentElement;
+      const choice = ALLOWED_FONTS[font];
+      if (!choice) {
+        document.getElementById(FONT_LINK_ID)?.remove();
+        document.getElementById(FONT_STYLE_ID)?.remove();
+        root.removeAttribute("data-zee-preview-font");
+        root.style.removeProperty("--preview-font");
+        root.style.removeProperty("--font-jakarta");
+        root.style.removeProperty("--font-inter");
+        return;
+      }
+      let link = document.getElementById(
+        FONT_LINK_ID,
+      ) as HTMLLinkElement | null;
+      if (!link) {
+        link = document.createElement("link");
+        link.id = FONT_LINK_ID;
+        link.rel = "stylesheet";
+        document.head.appendChild(link);
+      }
+      // Only touch href on an actual change, so re-applying after
+      // navigation does not reload the font.
+      if (link.getAttribute("href") !== choice.href) {
+        link.setAttribute("href", choice.href);
+      }
+      if (!document.getElementById(FONT_STYLE_ID)) {
+        const style = document.createElement("style");
+        style.id = FONT_STYLE_ID;
+        style.textContent = FONT_CSS;
+        document.head.appendChild(style);
+      }
+      root.setAttribute("data-zee-preview-font", font);
+      root.style.setProperty("--preview-font", choice.stack);
+      root.style.setProperty("--font-jakarta", choice.stack);
+      root.style.setProperty("--font-inter", choice.stack);
+    }
+
     function apply(branding: Branding) {
       current = branding;
       applying = true;
       try {
         if (branding.color) tagAccentElements();
         applyText(branding);
+        applyFont(branding.font);
 
         const root = document.documentElement;
         if (branding.color) {
@@ -288,6 +399,7 @@ export default function PreviewBranding() {
         name: params.get("name") ?? undefined,
         city: params.get("city") ?? undefined,
         color: params.get("color") ?? undefined,
+        font: params.get("font") ?? undefined,
       }),
     );
 
@@ -305,7 +417,8 @@ export default function PreviewBranding() {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new MutationObserver(() => {
       if (applying) return;
-      if (!current.name && !current.city && !current.color) return;
+      if (!current.name && !current.city && !current.color && !current.font)
+        return;
       clearTimeout(timer);
       timer = setTimeout(() => apply(current), 120);
     });
