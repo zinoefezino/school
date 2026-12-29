@@ -39,16 +39,16 @@ const values = [
 ];
 
 const leadership = [
-  { name: "Dr. Ifeoma Adeleke", title: "Principal", image: "/teacher2.jpg" },
+  { name: "Dr. Ifeoma Adeleke", title: "Principal", image: "https://images.pexels.com/photos/5905483/pexels-photo-5905483.jpeg?auto=compress&cs=tinysrgb&w=900" },
   {
     name: "Mr. Bassey Umoh",
     title: "Vice Principal, Academics",
-    image: "/teacher2.jpg",
+    image: "https://images.pexels.com/photos/8617973/pexels-photo-8617973.jpeg?auto=compress&cs=tinysrgb&w=900",
   },
   {
     name: "Mrs. Ronke Fashina",
     title: "Head of Pastoral Care",
-    image: "/teacher2.jpg",
+    image: "https://images.pexels.com/photos/8197542/pexels-photo-8197542.jpeg?auto=compress&cs=tinysrgb&w=900",
   },
 ];
 
@@ -67,7 +67,7 @@ export default function AboutPage() {
       {/* Page header */}
       <section className="relative overflow-hidden bg-navy">
         <Image
-          src="/hero.jpg"
+          src="https://images.pexels.com/photos/40711345/pexels-photo-40711345.jpeg?auto=compress&cs=tinysrgb&w=1920"
           alt="Fairview Academy students on campus"
           fill
           priority

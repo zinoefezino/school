@@ -49,6 +49,10 @@ export default function Testimonials() {
             </Reveal>
           ))}
         </div>
+        <p className="mt-8 text-sm leading-6 text-foreground/60">
+          Sample testimonials, replaced with your own when this website is
+          built for your school.
+        </p>
       </div>
     </section>
   );

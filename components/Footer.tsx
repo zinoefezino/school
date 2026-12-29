@@ -113,10 +113,16 @@ export default function Footer() {
           </div>
 
           <div className="mt-14 flex flex-col gap-3 border-t border-white/20 pt-6 text-xs leading-6 text-white/70 sm:flex-row sm:items-center sm:justify-between">
-            <p>
-              © {new Date().getFullYear()} Fairview Academy. All rights
-              reserved.
-            </p>
+            <div>
+              <p>
+                © {new Date().getFullYear()} Fairview Academy. All rights
+                reserved.
+              </p>
+              <p className="mt-2">
+                Sample website by Zee Web Studio. Details shown are
+                examples.
+              </p>
+            </div>
             <a
               href="https://www.zeewebstudio.com"
               className="font-medium text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline"
@@ -130,7 +136,7 @@ export default function Footer() {
         {/* Bottom strip only: campus photo behind the huge name. */}
         <div className="relative isolate overflow-hidden">
           <Image
-            src="/hero4.png"
+            src="https://images.pexels.com/photos/34211745/pexels-photo-34211745.jpeg?auto=compress&cs=tinysrgb&w=1920"
             alt=""
             fill
             sizes="100vw"
