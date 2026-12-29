@@ -15,7 +15,7 @@ const stages = [
   {
     title: "Early years",
     ageRange: "Ages 3 to 5",
-    image: "/img1.jpg",
+    image: "https://images.pexels.com/photos/1096783/pexels-photo-1096783.jpeg?auto=compress&cs=tinysrgb&w=1200",
     icon: Book02Icon,
     description:
       "Children build language, confidence, number sense, creativity, and social habits through guided play and structured discovery.",
@@ -23,7 +23,7 @@ const stages = [
   {
     title: "Primary school",
     ageRange: "Ages 6 to 11",
-    image: "/hero3.png",
+    image: "https://images.pexels.com/photos/28593054/pexels-photo-28593054.jpeg?auto=compress&cs=tinysrgb&w=1200",
     icon: GraduationScrollIcon,
     description:
       "Learners develop strong foundations in literacy, numeracy, science, digital awareness, arts, and character formation.",
@@ -31,7 +31,7 @@ const stages = [
   {
     title: "Secondary school",
     ageRange: "Ages 12 to 18",
-    image: "/hero2.jpg",
+    image: "https://images.pexels.com/photos/36830932/pexels-photo-36830932.jpeg?auto=compress&cs=tinysrgb&w=1200",
     icon: Certificate01Icon,
     description:
       "Students prepare for external examinations, leadership, higher education, and real world problem solving.",
@@ -82,7 +82,7 @@ export default function AcademicsPage() {
             <Reveal variant="scale">
             <div className="group relative h-80 overflow-hidden rounded-3xl bg-blue-light shadow-sm lg:h-96">
               <Image
-                src="/hero2.jpg"
+                src="https://images.pexels.com/photos/36347353/pexels-photo-36347353.jpeg?auto=compress&cs=tinysrgb&w=1600"
                 alt="Students learning in school"
                 fill
                 priority

@@ -39,7 +39,7 @@ export default function Hero() {
     <section className="relative isolate overflow-hidden bg-navy text-white">
       <Reveal variant="fade" className="absolute inset-0 -z-20">
         <Image
-          src="/hero.jpg"
+          src="https://images.pexels.com/photos/40711345/pexels-photo-40711345.jpeg?auto=compress&cs=tinysrgb&w=1920"
           alt="Students at Fairview Academy in Warri"
           fill
           priority

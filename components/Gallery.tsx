@@ -8,27 +8,27 @@ import Reveal from "@/components/Reveal";
 
 const photos = [
   {
-    src: "/img1.jpg",
+    src: "https://images.pexels.com/photos/32370968/pexels-photo-32370968.jpeg?auto=compress&cs=tinysrgb&w=1200",
     caption: "Inter house sports day",
   },
   {
-    src: "/img1.jpg",
+    src: "https://images.pexels.com/photos/33853776/pexels-photo-33853776.jpeg?auto=compress&cs=tinysrgb&w=1200",
     caption: "Cultural day parade",
   },
   {
-    src: "/img1.jpg",
+    src: "https://images.pexels.com/photos/5905922/pexels-photo-5905922.jpeg?auto=compress&cs=tinysrgb&w=1200",
     caption: "Annual science fair",
   },
   {
-    src: "/img1.jpg",
+    src: "https://images.pexels.com/photos/7025561/pexels-photo-7025561.jpeg?auto=compress&cs=tinysrgb&w=1200",
     caption: "Student art exhibition",
   },
   {
-    src: "/img1.jpg",
+    src: "https://images.pexels.com/photos/8799259/pexels-photo-8799259.jpeg?auto=compress&cs=tinysrgb&w=1200",
     caption: "Music recital evening",
   },
   {
-    src: "/img1.jpg",
+    src: "https://images.pexels.com/photos/32815203/pexels-photo-32815203.jpeg?auto=compress&cs=tinysrgb&w=1200",
     caption: "Founder's day",
   },
 ];

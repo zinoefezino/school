@@ -13,7 +13,7 @@ const programs = [
     icon: Book02Icon,
     name: "Early years",
     ageRange: "Ages 3 to 5",
-    image: "/img1.jpg",
+    image: "https://images.pexels.com/photos/1096783/pexels-photo-1096783.jpeg?auto=compress&cs=tinysrgb&w=1200",
     description:
       "Play based learning that builds curiosity, language, and early number sense.",
   },
@@ -21,7 +21,7 @@ const programs = [
     icon: GraduationScrollIcon,
     name: "Primary school",
     ageRange: "Ages 6 to 11",
-    image: "/img1.jpg",
+    image: "https://images.pexels.com/photos/28593054/pexels-photo-28593054.jpeg?auto=compress&cs=tinysrgb&w=1200",
     description:
       "A structured curriculum across core subjects, with room for art, music, and sport.",
   },
@@ -29,7 +29,7 @@ const programs = [
     icon: Certificate01Icon,
     name: "Secondary school",
     ageRange: "Ages 12 to 18",
-    image: "/hero2.jpg",
+    image: "https://images.pexels.com/photos/36830932/pexels-photo-36830932.jpeg?auto=compress&cs=tinysrgb&w=1200",
     description:
       "Exam track academics alongside guidance for university and career pathways.",
   },
