@@ -4,10 +4,9 @@ import {
   ArrowRight01Icon,
   Calendar03Icon,
   Location01Icon,
-  WhatsappIcon,
 } from "@hugeicons/core-free-icons";
 import Reveal from "@/components/Reveal";
-import { SCHOOL_ADDRESS, WHATSAPP_URL } from "@/lib/site";
+import { SCHOOL_ADDRESS } from "@/lib/site";
 
 /**
  * Final call to action, placed after the gallery and before the footer.
@@ -63,19 +62,6 @@ export default function FinalCta() {
                 size={18}
                 className="text-blue"
               />
-            </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-transparent px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-transparent"
-            >
-              <HugeiconsIcon
-                icon={WhatsappIcon}
-                size={18}
-                className="text-[#93c5fd]"
-              />
-              Chat on WhatsApp
             </a>
           </div>
         </div>

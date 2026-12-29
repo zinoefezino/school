@@ -4,10 +4,8 @@ import {
   Chart01Icon,
   Mortarboard01Icon,
   Wallet01Icon,
-  WhatsappIcon,
 } from "@hugeicons/core-free-icons";
 import Reveal from "@/components/Reveal";
-import { WHATSAPP_URL } from "@/lib/site";
 
 const proofPoints = [
   {
@@ -76,19 +74,6 @@ export default function Hero() {
                 <HugeiconsIcon icon={Mortarboard01Icon} size={20} />
               </span>
               Apply for admission
-            </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/60 bg-transparent px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white"
-            >
-              <HugeiconsIcon
-                icon={WhatsappIcon}
-                size={19}
-                className="shrink-0 text-[#4ade80]"
-              />
-              Chat on WhatsApp
             </a>
           </div>
         </div>
