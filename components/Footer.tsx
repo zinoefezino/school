@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  WhatsappIcon,
   Call02Icon,
   Location01Icon,
 } from "@hugeicons/core-free-icons";
@@ -9,7 +8,6 @@ import {
   SCHOOL_ADDRESS,
   SCHOOL_PHONE_DISPLAY,
   SCHOOL_PHONE_TEL,
-  WHATSAPP_URL,
 } from "@/lib/site";
 
 const quickLinks = [
@@ -159,16 +157,6 @@ export default function Footer() {
         </div>
       </footer>
 
-      {/* WhatsApp: icon only, fixed clear of the footer content. */}
-      <a
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with Fairview Academy on WhatsApp"
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-[#25d366] bg-[#25d366] text-white shadow-lg shadow-black/25 transition-transform hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
-      >
-        <HugeiconsIcon icon={WhatsappIcon} size={28} />
-      </a>
     </>
   );
 }
