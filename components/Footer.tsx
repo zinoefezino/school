@@ -9,6 +9,7 @@ import {
   SCHOOL_PHONE_DISPLAY,
   SCHOOL_PHONE_TEL,
 } from "@/lib/site";
+import CurrentYear from "./CurrentYear";
 
 const quickLinks = [
   { label: "About", href: "/about" },
@@ -113,7 +114,7 @@ export default function Footer() {
           <div className="mt-14 flex flex-col gap-3 border-t border-white/20 pt-6 text-xs leading-6 text-white/70 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p>
-                © {new Date().getFullYear()} Fairview Academy. All rights
+                © <CurrentYear /> Fairview Academy. All rights
                 reserved.
               </p>
               <p className="mt-2">
